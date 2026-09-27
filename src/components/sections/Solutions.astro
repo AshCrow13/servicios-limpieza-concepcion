@@ -1,0 +1,110 @@
+---
+import { solutionPacks } from "../../config/solutions";
+import { siteConfig } from "../../config/site";
+import SectionHeader from "../common/SectionHeader.astro";
+import Button from "../common/Button.astro";
+---
+
+<section id="soluciones" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <SectionHeader
+      kicker="Soluciones & Packs de Conversión"
+      title="Respuestas a tu medida según el momento de tu propiedad"
+      subtitle="Olvídate de coordinar por separado al maestro pintor, al gasfíter y al personal de aseo. Entregamos paquetes integrales listos para habitar o comercializar."
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {solutionPacks.map((pack) => {
+        const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(pack.wspPreloadedMessage)}`;
+        const isHighlight = pack.id === "arriendo";
+
+        return (
+          <div class={`rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 relative ${
+            isHighlight
+              ? "bg-gradient-to-b from-blue-900 to-slate-900 text-white shadow-xl ring-2 ring-blue-500 scale-[1.02]"
+              : "bg-slate-50 border border-slate-200/90 text-slate-800 hover:shadow-lg hover:border-slate-300"
+          }`}>
+            
+            <div>
+              <!-- Badge -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class={`text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${
+                  isHighlight
+                    ? "bg-blue-500 text-white shadow-xs"
+                    : "bg-slate-200 text-slate-700"
+                }`}>
+                  {pack.badge}
+                </span>
+              </div>
+
+              <!-- Audience -->
+              <span class={`text-xs font-semibold block mb-1.5 ${
+                isHighlight ? "text-blue-300" : "text-blue-700"
+              }`}>
+                {pack.targetAudience}
+              </span>
+
+              <!-- Title -->
+              <h3 class={`text-xl font-black mb-3 leading-snug ${
+                isHighlight ? "text-white" : "text-slate-900"
+              }`}>
+                {pack.title}
+              </h3>
+
+              <!-- Description -->
+              <p class={`text-xs sm:text-sm mb-6 leading-relaxed ${
+                isHighlight ? "text-slate-300" : "text-slate-600"
+              }`}>
+                {pack.description}
+              </p>
+
+              <!-- Included points -->
+              <div class="mb-8">
+                <span class={`text-xs font-bold uppercase tracking-wider block mb-3 ${
+                  isHighlight ? "text-slate-400" : "text-slate-500"
+                }`}>
+                  ¿Qué incluye este pack?
+                </span>
+                <ul class="space-y-2.5 text-xs sm:text-sm">
+                  {pack.highlights.map((highlight) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class={`w-4 h-4 shrink-0 mt-0.5 ${
+                          isHighlight ? "text-emerald-400" : "text-emerald-600"
+                        }`}
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                      >
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                      </svg>
+                      <span class={isHighlight ? "text-slate-200" : "text-slate-700"}>
+                        {highlight}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="pt-4 border-t border-slate-200/40">
+              <Button
+                href={whatsappUrl}
+                variant={isHighlight ? "whatsapp" : "outline"}
+                size="md"
+                isExternal={true}
+                class="w-full justify-center"
+              >
+                {pack.ctaLabel}
+              </Button>
+            </div>
+
+          </div>
+        );
+      })}
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,68 @@
+---
+export interface Props {
+  href?: string;
+  variant?: "primary" | "whatsapp" | "secondary" | "outline" | "white";
+  size?: "sm" | "md" | "lg";
+  isExternal?: boolean;
+  class?: string;
+  id?: string;
+  type?: "button" | "submit" | "reset";
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  isExternal = false,
+  class: className = "",
+  id,
+  type = "button",
+  ariaLabel,
+  ...rest
+} = Astro.props;
+
+const baseStyles = "inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98] select-none text-center shadow-xs cursor-pointer";
+
+const sizeStyles = {
+  sm: "text-xs px-3.5 py-2 min-h-[40px] gap-1.5",
+  md: "text-sm sm:text-base px-5 py-2.5 min-h-[48px] gap-2 font-semibold",
+  lg: "text-base sm:text-lg px-6 py-3.5 min-h-[52px] gap-2.5 font-bold shadow-md"
+};
+
+const variantStyles = {
+  primary: "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/20 focus-visible:outline-blue-600",
+  whatsapp: "bg-[#25D366] hover:bg-[#20ba59] text-white shadow-emerald-500/30 font-bold focus-visible:outline-[#25D366]",
+  secondary: "bg-slate-800 hover:bg-slate-900 text-white shadow-slate-900/10 focus-visible:outline-slate-800",
+  outline: "border-2 border-slate-300 hover:border-slate-400 bg-white/80 hover:bg-white text-slate-800 focus-visible:outline-slate-700",
+  white: "bg-white hover:bg-slate-50 text-slate-900 shadow-md focus-visible:outline-white"
+};
+
+const combinedClasses = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class={combinedClasses}
+      id={id}
+      aria-label={ariaLabel}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      {...rest}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      type={type}
+      class={combinedClasses}
+      id={id}
+      aria-label={ariaLabel}
+      {...rest}
+    >
+      <slot />
+    </button>
+  )
+}

@@ -1,0 +1,43 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/sections/Header.astro";
+import Hero from "../components/sections/Hero.astro";
+import Services from "../components/sections/Services.astro";
+import Solutions from "../components/sections/Solutions.astro";
+import Process from "../components/sections/Process.astro";
+import WhyUs from "../components/sections/WhyUs.astro";
+import Coverage from "../components/sections/Coverage.astro";
+import FinalCTA from "../components/sections/FinalCTA.astro";
+import Footer from "../components/sections/Footer.astro";
+---
+
+<Layout>
+  <!-- 1. Header & Navigation -->
+  <Header />
+
+  <main id="contenido-principal" class="flex-grow">
+    <!-- 2. Hero Section -->
+    <Hero />
+
+    <!-- 3. Catálogo de Servicios (Aseo y Mantención) -->
+    <Services />
+
+    <!-- 4. Soluciones y Casos de Uso (Packs de Conversión) -->
+    <Solutions />
+
+    <!-- 5. Cómo Trabajamos (Proceso en 4 Pasos) -->
+    <Process />
+
+    <!-- 6. ¿Por qué elegirnos? (Pilares de Confianza) -->
+    <WhyUs />
+
+    <!-- 7. Área de Cobertura (Gran Concepción) -->
+    <Coverage />
+
+    <!-- 8. CTA Final de Conversión -->
+    <FinalCTA />
+  </main>
+
+  <!-- 9. Footer & Legales -->
+  <Footer />
+</Layout>

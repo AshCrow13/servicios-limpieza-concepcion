@@ -1,0 +1,189 @@
+---
+import { siteConfig } from "../../config/site";
+import Button from "../common/Button.astro";
+
+const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(siteConfig.cta.whatsappDefaultMessage)}`;
+---
+
+<section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white pt-12 pb-16 sm:pt-20 sm:pb-24">
+  <!-- Subtle decorative grid pattern background -->
+  <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      
+      <!-- Main Text & CTA Content (7 cols on desktop) -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        
+        <!-- Regional Location Pill -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-semibold mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+          </svg>
+          <span>Concepción, San Pedro, Talcahuano, Chiguayante y alrededores</span>
+        </div>
+
+        <!-- H1 Title -->
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-black tracking-tight text-white leading-tight sm:leading-tight">
+          Aseo, mantención y reparación de propiedades en <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-teal-300">Concepción</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mt-5 text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Solucionamos la limpieza profunda, mejoras y reparaciones que necesitas para habitar, entregar, vender o arrendar tu inmueble en óptimas condiciones y sin contratiempos.
+        </p>
+
+        <!-- CTAs -->
+        <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4">
+          <Button
+            href={whatsappUrl}
+            variant="whatsapp"
+            size="lg"
+            isExternal={true}
+            class="w-full sm:w-auto shadow-lg shadow-emerald-500/20"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6 mr-1" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
+            <span>Solicitar cotización por WhatsApp</span>
+          </Button>
+
+          <Button
+            href="#servicios"
+            variant="outline"
+            size="lg"
+            class="w-full sm:w-auto text-slate-100 hover:text-white border-slate-700 bg-slate-800/80 hover:bg-slate-700"
+          >
+            Ver servicios
+          </Button>
+        </div>
+
+        <!-- Microcopy below CTAs -->
+        <p class="mt-3 text-xs text-slate-400">
+          ⚡ Respuesta rápida · Evaluaciones vía fotos o visita en terreno
+        </p>
+
+        <!-- Trust Badges List -->
+        <div class="mt-10 pt-8 border-t border-slate-700/60 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-slate-200">
+              Solución integral bajo un mismo equipo
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-slate-200">
+              Presupuestos claros y sin cargos ocultos
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-slate-200">
+              Personal e instaladores con acreditación SEC
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Feature Box / Visual Card (5 cols on desktop) -->
+      <div class="lg:col-span-5">
+        <div class="bg-slate-800/90 rounded-3xl border border-slate-700/80 p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-6">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Atención Activa</span>
+            </div>
+            <span class="text-xs text-slate-400">{siteConfig.contact.hours}</span>
+          </div>
+
+          <h3 class="text-lg font-bold text-white mb-2">
+            ¿Qué necesitas resolver hoy?
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 mb-6">
+            Selecciona tu urgencia o requerimiento y te contactamos directamente:
+          </p>
+
+          <div class="space-y-3">
+            <a
+              href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(siteConfig.cta.whatsappRentalMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-3.5 rounded-xl bg-slate-700/60 hover:bg-blue-900/40 border border-slate-600/60 hover:border-blue-400/60 transition-all text-slate-200 hover:text-white group"
+            >
+              <div class="flex items-center gap-3">
+                <span class="text-lg">🔑</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">Entrega / Recepción de Arriendo</div>
+                  <div class="text-[11px] text-slate-400">Aseo profundo + retoques para garantía</div>
+                </div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(siteConfig.cta.whatsappSaleMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-3.5 rounded-xl bg-slate-700/60 hover:bg-blue-900/40 border border-slate-600/60 hover:border-blue-400/60 transition-all text-slate-200 hover:text-white group"
+            >
+              <div class="flex items-center gap-3">
+                <span class="text-lg">🏡</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">Pintura y Reparaciones de Hogar</div>
+                  <div class="text-[11px] text-slate-400">Pisos, muros, filtraciones y techos</div>
+                </div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(siteConfig.cta.whatsappBusinessMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-3.5 rounded-xl bg-slate-700/60 hover:bg-blue-900/40 border border-slate-600/60 hover:border-blue-400/60 transition-all text-slate-200 hover:text-white group"
+            >
+              <div class="flex items-center gap-3">
+                <span class="text-lg">🏢</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">Oficinas y Locales Comerciales</div>
+                  <div class="text-[11px] text-slate-400">Mantención periódica con factura formal</div>
+                </div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 group-hover:text-blue-400 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-700 flex items-center justify-between text-xs text-slate-400">
+            <span>¿Prefieres llamar?</span>
+            <a href={`tel:${siteConfig.contact.phone}`} class="font-bold text-sky-400 hover:underline">
+              {siteConfig.contact.phoneDisplay}
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
