@@ -26,6 +26,8 @@ export interface SiteConfig {
   social?: {
     instagram?: string;
     facebook?: string;
+    instagramHandle?: string;
+    facebookPage?: string;
   };
 }
 

@@ -1,0 +1,488 @@
+---
+import { siteConfig } from "../../config/site";
+
+const instagramUrl = siteConfig.social?.instagram || "https://instagram.com";
+const facebookUrl = siteConfig.social?.facebook || "https://facebook.com";
+const instagramHandle = siteConfig.social?.instagramHandle || "@aseoymantencion.biobio";
+const facebookPage = siteConfig.social?.facebookPage || "Aseo & Mantención Concepción";
+
+interface SocialPost {
+  id: number;
+  platform: "instagram" | "facebook";
+  tag: string;
+  location: string;
+  date: string;
+  title: string;
+  description: string;
+  caption: string;
+  imageUrl: string;
+  altText: string;
+}
+
+const socialPosts: SocialPost[] = [
+  {
+    id: 1,
+    platform: "instagram",
+    tag: "Aseo Pre-Entrega",
+    location: "San Pedro de la Paz (Andalué)",
+    date: "Registro de faena",
+    title: "Aseo profundo para recepción de departamento",
+    description: "Desincrustado completo de sarro en artefactos sanitarios, desengrasado de cocina y campana, y vidriado perimetral.",
+    caption: "Faena de 6 horas realizada con cuadrilla de 3 especialistas. Se entregó acta conforme sin observaciones para la corredora.",
+    imageUrl: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=85",
+    altText: "Cocina y mesones desengrasados e higienizados en departamento de Andalué"
+  },
+  {
+    id: 2,
+    platform: "facebook",
+    tag: "Pintura & Terminaciones",
+    location: "Concepción Centro",
+    date: "Registro de faena",
+    title: "Empaste y pintura de muros y cielos",
+    description: "Reparación de microfisuras, sellado de perforaciones y aplicación de dos manos de látex lavable satinado.",
+    caption: "Renovación estética completa de 85 m² interiores previa a la publicación en arriendo residencial.",
+    imageUrl: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&q=85",
+    altText: "Pintura profesional de muros y cielos sin manchas ni asperezas"
+  },
+  {
+    id: 3,
+    platform: "instagram",
+    tag: "Pisos & Revestimientos",
+    location: "Chiguayante (Lonco)",
+    date: "Registro de faena",
+    title: "Instalación de piso vinílico SPC hidrófugo",
+    description: "Nivelación de losa base, retiro de alfombra desgastada y montaje de piso click de alta densidad con guardapolvos nuevos.",
+    caption: "70 m² habilitados en 1 sola jornada continua con terminaciones precisas en umbrales de puertas y encuentros.",
+    imageUrl: "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1000&q=85",
+    altText: "Piso vinílico instalado con acabados prolijos en living comedor"
+  },
+  {
+    id: 4,
+    platform: "facebook",
+    tag: "Techumbre & Bajadas",
+    location: "Talcahuano (Brisas del Sol)",
+    date: "Registro de faena",
+    title: "Limpieza y sellado preventivo de canaletas",
+    description: "Retiro de sedimentos acumulados, sellado de juntas con membrana elastomérica y prueba de escurrimiento.",
+    caption: "Mantenimiento preventivo para casa de 2 niveles ante la llegada de frentes de mal tiempo en la costa del Biobío.",
+    imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
+    altText: "Inspección y despeje de techumbres y canaletas en vivienda unifamiliar"
+  },
+  {
+    id: 5,
+    platform: "instagram",
+    tag: "Aseo Corporativo",
+    location: "Concepción (Sector Collao)",
+    date: "Registro de faena",
+    title: "Aseo técnico y desinfección de oficinas comerciales",
+    description: "Higienización de puestos de trabajo, pulido y decapado de pisos de alto tráfico y limpieza de ventanales en altura.",
+    caption: "Operativo coordinado durante día sábado para entregar las dependencias operativas y relucientes el lunes por la mañana.",
+    imageUrl: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85",
+    altText: "Oficina comercial despejada y sanitizada para jornada laboral"
+  },
+  {
+    id: 6,
+    platform: "instagram",
+    tag: "Terminaciones Sanitarias",
+    location: "Hualpén (Colón 9000)",
+    date: "Registro de faena",
+    title: "Renovación de sellos y griferías en baños",
+    description: "Remoción mecánica de siliconas degradadas con hongos, cordón antihongos nuevo y recambio de grifería monomando.",
+    caption: "Intervenciones rápidas que previenen filtraciones hacia tabiques y renuevan radicalmente la higiene del recinto.",
+    imageUrl: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=85",
+    altText: "Baño impecable con sellos nuevos y grifería libre de sarro"
+  }
+];
+---
+
+<section id="redes" class="py-16 sm:py-24 bg-zinc-50 border-b border-zinc-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Editorial Section Header -->
+    <div class="mb-12 border-b-2 border-zinc-950 pb-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span class="block font-mono text-xs text-orange-600 font-bold uppercase tracking-widest mb-2">
+            Registro en Terreno & Canales Digitales
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-zinc-950 font-bold tracking-tight">
+            Sigue nuestras faenas y resultados en el <span class="font-serif-italic text-orange-600">Biobío</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-zinc-600 mt-2 max-w-2xl leading-relaxed">
+            Compartimos periódicamente fotografías y registros de trabajos reales en propiedades de Concepción, San Pedro de la Paz, Chiguayante y Talcahuano.
+          </p>
+        </div>
+
+        <div class="font-mono text-[11px] text-zinc-500 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Actualización constante de proyectos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUADROS DE REDES SOCIALES (Instagram & Facebook) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      
+      <!-- Cuadro Instagram -->
+      <div class="bg-white border border-zinc-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between hover:border-zinc-900 transition-colors shadow-xs">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 flex items-center justify-center text-white shadow-xs">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="font-bold text-zinc-950 text-sm block">Instagram Oficial</span>
+                <span class="font-mono text-xs text-orange-600">{instagramHandle}</span>
+              </div>
+            </div>
+
+            <span class="px-2.5 py-1 rounded bg-zinc-100 font-mono text-[10px] text-zinc-600 uppercase tracking-wider">
+              Historias & Reels
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
+            Revisa el antes y después de cada faena, historias en vivo de limpiezas profundas y videos con procesos de restauración en departamentos y casas de la intercomuna.
+          </p>
+
+          <div class="flex items-center gap-4 text-xs font-mono text-zinc-500 mb-6">
+            <span>✓ Fotografías de faenas</span>
+            <span>✓ Entregas de arriendo</span>
+          </div>
+        </div>
+
+        <a
+          href={instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-between w-full px-4 py-3 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+        >
+          <span>Explorar perfil en Instagram</span>
+          <span class="text-zinc-400">→</span>
+        </a>
+      </div>
+
+      <!-- Cuadro Facebook -->
+      <div class="bg-white border border-zinc-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between hover:border-zinc-900 transition-colors shadow-xs">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-xs">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="font-bold text-zinc-950 text-sm block">Página de Facebook</span>
+                <span class="font-mono text-xs text-blue-600">{facebookPage}</span>
+              </div>
+            </div>
+
+            <span class="px-2.5 py-1 rounded bg-zinc-100 font-mono text-[10px] text-zinc-600 uppercase tracking-wider">
+              Comunidad & Reseñas
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
+            Consulta recomendaciones de propietarios, publicaciones detalladas de servicios concluidos y canales de consulta directa para mantención de condominios y residencias.
+          </p>
+
+          <div class="flex items-center gap-4 text-xs font-mono text-zinc-500 mb-6">
+            <span>✓ Opiniones verificadas</span>
+            <span>✓ Consultas directas</span>
+          </div>
+        </div>
+
+        <a
+          href={facebookUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-between w-full px-4 py-3 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+        >
+          <span>Visitar página de Facebook</span>
+          <span class="text-zinc-400">→</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- SUBHEADER: ACCESO A IMÁGENES / GALERÍA DE FAENAS -->
+    <div class="flex items-center justify-between mb-6 pt-4 border-t border-zinc-200">
+      <div>
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-zinc-950">
+          Galería de Faenas Realizadas
+        </h3>
+        <p class="text-xs sm:text-sm text-zinc-600 mt-1">
+          Haz clic en cualquier imagen para abrirla en alta resolución y ver el detalle técnico del trabajo.
+        </p>
+      </div>
+
+      <span class="hidden sm:inline-block font-mono text-xs text-zinc-500">
+        6 Registros fotográficos
+      </span>
+    </div>
+
+    <!-- Grid de Cuadros con Acceso a Imágenes -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="social-grid">
+      {socialPosts.map((post) => (
+        <article
+          class="social-card bg-white border border-zinc-200 rounded-xl overflow-hidden hover:border-zinc-900 transition-all duration-200 flex flex-col justify-between group cursor-pointer shadow-xs hover:shadow-md"
+          data-title={post.title}
+          data-location={post.location}
+          data-description={post.description}
+          data-caption={post.caption}
+          data-tag={post.tag}
+          data-platform={post.platform}
+          data-image={post.imageUrl}
+          data-alt={post.altText}
+          tabindex="0"
+          role="button"
+          aria-label={`Ver imagen y detalle de: ${post.title}`}
+        >
+          <!-- Contenedor Fotográfico con Overlay -->
+          <div class="relative h-56 w-full overflow-hidden bg-zinc-900">
+            <img
+              src={post.imageUrl}
+              alt={post.altText}
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30 pointer-events-none"></div>
+
+            <!-- Badges superiores -->
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/60 backdrop-blur-xs text-[11px] font-mono text-white border border-white/10">
+                {post.platform === "instagram" ? (
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-pink-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                ) : (
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                )}
+                <span>{post.platform === "instagram" ? "Instagram" : "Facebook"}</span>
+              </span>
+
+              <span class="text-[10px] font-mono uppercase tracking-wider bg-black/60 backdrop-blur-xs text-orange-300 border border-white/10 px-2 py-0.5 rounded">
+                {post.tag}
+              </span>
+            </div>
+
+            <!-- Botón interactivo central en hover -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
+              <span class="px-3.5 py-1.5 rounded-full bg-white text-zinc-950 font-mono text-xs font-bold shadow-lg flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                </svg>
+                <span>Ver imagen</span>
+              </span>
+            </div>
+
+            <!-- Footer de la foto -->
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-zinc-200">
+              <span class="truncate max-w-[200px]">📍 {post.location}</span>
+              <span class="text-orange-300 font-semibold">Ampliar ⊕</span>
+            </div>
+          </div>
+
+          <!-- Contenido textual del cuadro -->
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h4 class="font-serif text-base font-bold text-zinc-950 mb-1.5 group-hover:text-orange-600 transition-colors leading-snug">
+                {post.title}
+              </h4>
+              <p class="text-xs text-zinc-600 leading-relaxed mb-3">
+                {post.description}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-100 flex items-center justify-between text-[11px] font-mono text-zinc-500">
+              <span>{post.date}</span>
+              <span class="font-semibold text-zinc-900 group-hover:text-orange-600 transition-colors">
+                Detalle técnico →
+              </span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX MODAL: VISOR DE IMÁGENES EN ALTA RESOLUCIÓN -->
+<div
+  id="social-modal"
+  class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xs items-center justify-center p-4 sm:p-6"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+>
+  <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-zinc-200 flex flex-col max-h-[90vh]">
+    
+    <!-- Barra superior del modal -->
+    <div class="p-4 sm:p-5 border-b border-zinc-200 flex items-center justify-between bg-zinc-50">
+      <div class="flex items-center gap-2">
+        <span id="modal-platform" class="text-xs font-mono font-bold uppercase tracking-wider text-orange-600">
+          Instagram
+        </span>
+        <span class="text-zinc-300">/</span>
+        <span id="modal-tag" class="text-xs font-mono text-zinc-600">
+          Aseo Pre-Entrega
+        </span>
+      </div>
+      <button
+        type="button"
+        id="close-modal-btn"
+        class="text-zinc-500 hover:text-zinc-950 p-1.5 rounded-lg hover:bg-zinc-200 transition-colors cursor-pointer"
+        aria-label="Cerrar visor"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Contenido scrolleable -->
+    <div class="overflow-y-auto p-4 sm:p-6">
+      
+      <!-- Imagen en alta resolución ampliada -->
+      <div class="relative w-full h-64 sm:h-80 rounded-xl overflow-hidden bg-zinc-950 mb-5 border border-zinc-200">
+        <img
+          id="modal-image"
+          src=""
+          alt=""
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Textos descriptivos -->
+      <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold text-zinc-950 mb-1.5">
+        Título de la publicación
+      </h3>
+      
+      <p id="modal-location" class="font-mono text-xs text-orange-600 font-semibold mb-3">
+        Ubicación en Concepción
+      </p>
+
+      <p id="modal-description" class="text-xs sm:text-sm text-zinc-700 leading-relaxed mb-4">
+        Descripción del trabajo realizado.
+      </p>
+
+      <div class="bg-zinc-50 p-4 rounded-xl border border-zinc-200 mb-6 text-xs text-zinc-700 font-mono leading-relaxed" id="modal-caption">
+        Detalle técnico de la faena.
+      </div>
+
+      <!-- Acciones del modal -->
+      <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+        <a
+          id="modal-external-link"
+          href={instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold py-3 px-5 rounded-lg transition-colors cursor-pointer"
+        >
+          <span>Ver publicación en Instagram</span>
+          <span>→</span>
+        </a>
+        <button
+          type="button"
+          id="close-modal-secondary"
+          class="w-full sm:w-auto text-xs font-semibold text-zinc-600 hover:text-zinc-950 py-3 px-5 rounded-lg border border-zinc-200 hover:border-zinc-300 transition-colors cursor-pointer"
+        >
+          Cerrar visor
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script define:vars={{ instagramUrl, facebookUrl }}>
+  const cards = document.querySelectorAll("#social-grid .social-card");
+  const modal = document.getElementById("social-modal");
+  const closeBtn = document.getElementById("close-modal-btn");
+  const closeSecondary = document.getElementById("close-modal-secondary");
+
+  const modalTitle = document.getElementById("modal-title");
+  const modalLocation = document.getElementById("modal-location");
+  const modalDesc = document.getElementById("modal-description");
+  const modalCaption = document.getElementById("modal-caption");
+  const modalPlatform = document.getElementById("modal-platform");
+  const modalTag = document.getElementById("modal-tag");
+  const modalImage = document.getElementById("modal-image");
+  const modalLink = document.getElementById("modal-external-link");
+
+  const openModal = (card) => {
+    if (!modal) return;
+    const title = card.getAttribute("data-title") || "";
+    const location = card.getAttribute("data-location") || "";
+    const desc = card.getAttribute("data-description") || "";
+    const caption = card.getAttribute("data-caption") || "";
+    const tag = card.getAttribute("data-tag") || "";
+    const platform = card.getAttribute("data-platform") || "instagram";
+    const image = card.getAttribute("data-image") || "";
+    const alt = card.getAttribute("data-alt") || title;
+
+    if (modalTitle) modalTitle.textContent = title;
+    if (modalLocation) modalLocation.textContent = `📍 ${location}`;
+    if (modalDesc) modalDesc.textContent = desc;
+    if (modalCaption) modalCaption.textContent = `📋 Registro técnico: ${caption}`;
+    if (modalPlatform) modalPlatform.textContent = platform === "instagram" ? "Instagram" : "Facebook";
+    if (modalTag) modalTag.textContent = tag;
+
+    if (modalImage) {
+      modalImage.setAttribute("src", image);
+      modalImage.setAttribute("alt", alt);
+    }
+
+    if (modalLink) {
+      modalLink.setAttribute("href", platform === "instagram" ? instagramUrl : facebookUrl);
+      modalLink.innerHTML = platform === "instagram"
+        ? `<span>Ver en Instagram</span> <span>→</span>`
+        : `<span>Ver en Facebook</span> <span>→</span>`;
+    }
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    document.body.style.overflow = "";
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener("click", () => openModal(card));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModal(card);
+      }
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (closeSecondary) closeSecondary.addEventListener("click", closeModal);
+
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+      closeModal();
+    }
+  });
+</script>

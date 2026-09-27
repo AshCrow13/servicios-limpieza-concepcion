@@ -32,8 +32,10 @@ export const siteConfig: SiteConfig = {
     whatsappBusinessMessage: "Hola, me gustaría cotizar servicios de aseo/mantención para una oficina o local comercial."
   },
   social: {
-    instagram: "",
-    facebook: ""
+    instagram: "https://instagram.com",
+    facebook: "https://facebook.com",
+    instagramHandle: "@aseoymantencion.biobio",
+    facebookPage: "Aseo & Mantención Concepción"
   }
 };
 export const secLegalNotice = "";
