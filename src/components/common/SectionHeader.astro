@@ -4,6 +4,7 @@ export interface Props {
   title: string;
   subtitle?: string;
   align?: "left" | "center";
+  theme?: "light" | "dark";
   class?: string;
 }
 
@@ -12,23 +13,25 @@ const {
   title,
   subtitle,
   align = "center",
+  theme = "light",
   class: className = ""
 } = Astro.props;
 
 const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
+const isDark = theme === "dark";
 ---
 
 <div class={`max-w-3xl mb-12 sm:mb-16 ${alignClass} ${className}`}>
   {kicker && (
-    <span class="inline-block px-3 py-1 mb-3 text-xs font-bold tracking-wider text-blue-700 uppercase bg-blue-50 border border-blue-200/60 rounded-full">
+    <span class="block text-xs font-bold uppercase tracking-widest text-orange-600 mb-3">
       {kicker}
     </span>
   )}
-  <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+  <h2 class={`font-serif text-3xl sm:text-4xl lg:text-4xl leading-tight ${isDark ? "text-white" : "text-zinc-950"}`}>
     {title}
   </h2>
   {subtitle && (
-    <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+    <p class={`mt-4 text-sm sm:text-base leading-relaxed ${isDark ? "text-zinc-400" : "text-zinc-600"}`}>
       {subtitle}
     </p>
   )}

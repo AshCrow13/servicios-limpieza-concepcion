@@ -5,147 +5,107 @@ import SectionHeader from "../common/SectionHeader.astro";
 import SecNotice from "../common/SecNotice.astro";
 ---
 
-<section id="servicios" class="py-16 sm:py-24 bg-slate-100/70 border-b border-slate-200">
+<section id="servicios" class="py-16 sm:py-24 bg-white border-b border-zinc-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <SectionHeader
-      kicker="Catálogo Especializado"
-      title="Soluciones completas para cada necesidad de tu inmueble"
-      subtitle="Olvídate de coordinar al maestro pintor, al gásfiter y al equipo de aseo por separado. Centralizamos el cuidado y la reparación de tu propiedad con cuadrillas calificadas."
+      align="left"
+      kicker="Catálogo Técnico"
+      title="Especificación de servicios para propiedades e inmuebles"
+      subtitle="Detalle del alcance operativo por especialidad. Coordinamos cuadrillas equipadas con maquinaria profesional y herramientas técnicas para cada intervención."
     />
 
-    <!-- Filter Tabs (Estilo Inmobiliario Paumar) -->
-    <div class="flex items-center justify-center gap-2 sm:gap-3 mb-10 overflow-x-auto pb-2" id="service-filter-tabs">
-      <button
-        type="button"
-        data-filter="all"
-        class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-slate-900 text-white border-slate-900 shadow-xs"
-      >
-        Todos los Servicios
-      </button>
-      <button
-        type="button"
-        data-filter="aseo"
-        class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-slate-500"
-      >
-        ✨ 1. Aseo de Propiedades
-      </button>
-      <button
-        type="button"
-        data-filter="mantencion"
-        class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-slate-500"
-      >
-        🔧 2. Mantención & Reparaciones
-      </button>
-    </div>
+    <!-- Architectural Split View: Category Index & Technical Dense List -->
+    <div class="space-y-16">
+      {serviceCategories.map((category) => (
+        <div class="border-t-2 border-zinc-950 pt-8">
+          
+          <!-- Category Header -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+            <div class="lg:col-span-4">
+              <span class="font-mono text-xs text-orange-600 font-bold uppercase tracking-wider block mb-1">
+                Área Operativa
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-zinc-950 font-bold">
+                {category.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-600 mt-2 leading-relaxed">
+                {category.description}
+              </p>
 
-    <!-- Services Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7" id="services-grid">
-      {serviceCategories.flatMap((category) =>
-        category.items.map((item) => {
-          const wspMsg = `Hola! Me gustaría cotizar el servicio de *${item.name}* para una propiedad en Concepción.`;
-          const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(wspMsg)}`;
-
-          return (
-            <article
-              data-category={category.id}
-              class="service-card bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-amber-400/80 transition-all duration-200 flex flex-col justify-between group"
-            >
-              <div>
-                <!-- Top Badge & Category Tag -->
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class={`text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${
-                    category.id === "aseo"
-                      ? "bg-sky-50 text-sky-700 border border-sky-200/70"
-                      : "bg-amber-50 text-amber-800 border border-amber-200/80"
-                  }`}>
-                    {category.id === "aseo" ? "Aseo Especializado" : "Mantención & Obras"}
-                  </span>
-
-                  {item.secRequired && (
-                    <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 shadow-2xs">
-                      Acreditado SEC
-                    </span>
-                  )}
+              {category.secDisclaimer && (
+                <div class="mt-4">
+                  <SecNotice variant="callout" />
                 </div>
+              )}
+            </div>
 
-                <!-- Service Title -->
-                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-amber-600 transition-colors mb-2">
-                  {item.name}
-                </h3>
+            <!-- Dense Technical Items List (Rule dividers, no bubbly cards) -->
+            <div class="lg:col-span-8">
+              <div class="divide-y divide-zinc-200 border-t border-b border-zinc-200">
+                {category.items.map((item, index) => {
+                  const wspMsg = `Hola! Me gustaría consultar disponibilidad y cotizar el servicio de *${item.name}* en Concepción.`;
+                  const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(wspMsg)}`;
 
-                <!-- Summary -->
-                <p class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
-                  {item.summary}
-                </p>
+                  return (
+                    <div class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                      
+                      <!-- Item Index & Title -->
+                      <div class="sm:col-span-5">
+                        <div class="flex items-baseline gap-2">
+                          <span class="font-mono text-xs text-zinc-400">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <h4 class="text-sm sm:text-base font-bold text-zinc-950">
+                            {item.name}
+                          </h4>
+                        </div>
+                        {item.secRequired && (
+                          <span class="inline-block mt-1 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-700 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded">
+                            Exige Certificación SEC
+                          </span>
+                        )}
+                      </div>
 
-                <!-- Detailed bullet points -->
-                {item.details && (
-                  <ul class="space-y-2 text-xs text-slate-600 mb-6 pt-3 border-t border-slate-100">
-                    {item.details.map((detail) => (
-                      <li class="flex items-start gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
-                          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                      <!-- Scope & Details -->
+                      <div class="sm:col-span-5 text-xs text-zinc-600 space-y-1.5">
+                        <p class="font-medium text-zinc-800">
+                          {item.summary}
+                        </p>
+                        {item.details && (
+                          <ul class="space-y-1 text-zinc-500 font-mono text-[11px]">
+                            {item.details.map((detail) => (
+                              <li>— {detail}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+
+                      <!-- Action Button -->
+                      <div class="sm:col-span-2 sm:text-right pt-1">
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 text-xs font-bold text-zinc-900 hover:text-orange-600 transition-colors"
+                          aria-label={`Cotizar ${item.name}`}
+                        >
+                          <span>Cotizar</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                      </div>
+
+                    </div>
+                  );
+                })}
               </div>
+            </div>
 
-              <!-- Card Action Button -->
-              <div class="pt-4 border-t border-slate-100">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full flex items-center justify-between text-xs font-bold text-slate-800 hover:text-amber-600 py-2 group-hover:translate-x-1 transition-all"
-                  aria-label={`Cotizar ${item.name} por WhatsApp`}
-                >
-                  <span>Cotizar este servicio</span>
-                  <span class="text-amber-500">→</span>
-                </a>
-              </div>
-            </article>
-          );
-        })
-      )}
-    </div>
+          </div>
 
-    <!-- Aviso Legal Obligatorio SEC -->
-    <div class="mt-12 max-w-4xl mx-auto">
-      <SecNotice variant="card" />
+        </div>
+      ))}
     </div>
 
   </div>
 </section>
-
-<script>
-  const tabButtons = document.querySelectorAll("#service-filter-tabs .tab-btn");
-  const serviceCards = document.querySelectorAll("#services-grid .service-card");
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.getAttribute("data-filter") || "all";
-
-      // Toggle active tab style
-      tabButtons.forEach((b) => {
-        b.classList.remove("active", "bg-slate-900", "text-white", "border-slate-900");
-        b.classList.add("bg-white", "text-slate-700", "border-slate-300");
-      });
-      btn.classList.add("active", "bg-slate-900", "text-white", "border-slate-900");
-      btn.classList.remove("bg-white", "text-slate-700", "border-slate-300");
-
-      // Filter cards
-      serviceCards.forEach((card) => {
-        const cat = card.getAttribute("data-category");
-        if (filter === "all" || cat === filter) {
-          card.classList.remove("hidden");
-        } else {
-          card.classList.add("hidden");
-        }
-      });
-    });
-  });
-</script>

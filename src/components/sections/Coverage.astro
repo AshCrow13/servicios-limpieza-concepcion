@@ -5,63 +5,57 @@ import SectionHeader from "../common/SectionHeader.astro";
 import Button from "../common/Button.astro";
 ---
 
-<section id="cobertura" class="py-16 sm:py-24 bg-slate-100/70 border-b border-slate-200">
+<section id="cobertura" class="py-16 sm:py-24 bg-white border-b border-zinc-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     
     <SectionHeader
-      kicker="Presencia y Radio de Acción"
-      title="Cobertura directa en todo el Gran Concepción"
-      subtitle="Desplegamos cuadrillas de aseo y especialistas técnicos en las comunas principales de la intercomuna sin recargos sorpresa por traslado:"
+      align="left"
+      kicker="Cobertura Geográfica"
+      title="Radio de operación en el Gran Concepción y Biobío"
+      subtitle="Atención directa en las principales comunas del área metropolitana de Concepción con cuadrillas locales coordinadas."
     />
 
-    <!-- Communes Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-      {coverageHighlights.map((item) => (
-        <div class="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xs hover:border-amber-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 border border-amber-400/30 flex items-center justify-center shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <h3 class="text-lg font-black text-slate-900">
+    <!-- Dense Geographic Directory -->
+    <div class="border-t-2 border-zinc-950 pt-8 mb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
+        {coverageHighlights.map((item) => (
+          <div class="border-b border-zinc-200 pb-5">
+            <div class="flex items-baseline justify-between mb-1.5">
+              <h3 class="font-serif text-lg font-bold text-zinc-950">
                 {item.commune}
               </h3>
+              <span class="font-mono text-[10px] uppercase font-bold text-orange-600">
+                Activo
+              </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pl-13">
+            <p class="text-xs text-zinc-600 font-mono leading-relaxed">
               {item.sectors}
             </p>
           </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-amber-700 pl-13">
-            <span>Cuadrilla disponible</span>
-            <span>✓ Activo</span>
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
 
-    <!-- Extra Zone Card (Biobío Expandido) -->
-    <div class="max-w-4xl mx-auto bg-slate-950 text-white rounded-3xl p-6 sm:p-9 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl border border-slate-800">
+    <!-- Regional Extension Strip -->
+    <div class="border border-zinc-200 p-6 sm:p-8 rounded-xl bg-zinc-50 flex flex-col sm:flex-row items-baseline sm:items-center justify-between gap-6">
       <div>
-        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-bold uppercase tracking-wider mb-2">
-          Atención Regional
+        <span class="font-mono text-xs text-zinc-400 uppercase tracking-wider block mb-1">
+          Otras Comunas del Biobío
         </span>
-        <h4 class="text-lg sm:text-xl font-black mb-1 text-white">
-          ¿Tu sector o comuna no figura en la lista?
+        <h4 class="font-serif text-lg font-bold text-zinc-950">
+          ¿Requieres servicio en Tomé, Lota, Penco o zonas rurales?
         </h4>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-lg">
-          Evaluamos trabajos en Tomé, Lota, Santa Juana, Penco y otras comunas de la Región del Biobío previa coordinación de cuadrilla.
+        <p class="text-xs text-zinc-600 mt-1 max-w-xl">
+          Evaluamos faenas fuera del radio urbano central según el volumen del trabajo y disponibilidad de cuadrilla técnica.
         </p>
       </div>
+
       <Button
-        href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent("Hola, me gustaría consultar si tienen disponibilidad de atención para mi sector en el Biobío.")}`}
-        variant="whatsapp"
-        size="md"
+        href={`https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent("Hola, me gustaría consultar disponibilidad de servicio fuera del radio central de Concepción.")}`}
+        variant="primary"
+        size="sm"
         isExternal={true}
-        class="shrink-0 w-full sm:w-auto font-black"
+        class="shrink-0"
       >
         Consultar disponibilidad
       </Button>
