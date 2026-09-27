@@ -36,7 +36,7 @@ export const trustPillars: TrustPillar[] = [
   },
   {
     title: "Cuidado y Limpieza del Espacio",
-    description: "Protegemos tus pisos, zócalos y mobiliario antes de iniciar cualquier arreglo. Al terminar la faena, entregamos el lugar ordenado y limpio.",
+    description: "Protegemos tus pisos, zócalos y mobiliario antes de iniciar cualquier arreglo. Al terminar el trabajo, entregamos el lugar ordenado y limpio.",
     icon: "sparkles"
   },
   {

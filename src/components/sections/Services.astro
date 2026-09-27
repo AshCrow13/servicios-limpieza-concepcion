@@ -22,7 +22,7 @@ import SectionHeader from "../common/SectionHeader.astro";
           <!-- Category Header -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
             <div class="lg:col-span-4">
-              <span class="font-mono text-xs text-orange-600 font-bold uppercase tracking-wider block mb-1">
+              <span class="text-xs text-orange-600 font-bold uppercase tracking-wider block mb-1">
                 Área Operativa
               </span>
               <h3 class="font-serif text-2xl sm:text-3xl text-zinc-950 font-bold">
@@ -45,8 +45,8 @@ import SectionHeader from "../common/SectionHeader.astro";
                       
                       <!-- Item Index & Title -->
                       <div class="sm:col-span-5">
-                        <div class="flex items-baseline gap-2">
-                          <span class="font-mono text-xs text-zinc-400">
+                        <div class="flex items-baseline gap-2.5">
+                          <span class="font-serif text-sm font-semibold text-zinc-400">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           <h4 class="text-sm sm:text-base font-bold text-zinc-950">
@@ -61,7 +61,7 @@ import SectionHeader from "../common/SectionHeader.astro";
                           {item.summary}
                         </p>
                         {item.details && (
-                          <ul class="space-y-1 text-zinc-500 font-mono text-[11px]">
+                          <ul class="space-y-1 text-zinc-500 text-xs leading-relaxed">
                             {item.details.map((detail) => (
                               <li>— {detail}</li>
                             ))}

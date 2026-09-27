@@ -13,16 +13,14 @@ import { siteConfig } from "../../config/site";
         Configura los datos del inmueble para una estimación directa
       </p>
     </div>
-    <span class="text-[11px] font-mono text-zinc-400">
-      Respuesta &lt; 1h
-    </span>
+    
   </div>
 
   <form id="cotizador-form" data-whatsapp={siteConfig.contact.whatsapp} class="space-y-4" onsubmit="return false;">
     
     <!-- 1. Tipo de inmueble -->
     <div>
-      <span class="block text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">
+      <span class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
         01 / Inmueble
       </span>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="inmueble-chips">
@@ -59,7 +57,7 @@ import { siteConfig } from "../../config/site";
 
     <!-- 2. Servicio Principal -->
     <div>
-      <span class="block text-xs font-mono text-zinc-400 uppercase tracking-wider mb-2">
+      <span class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
         02 / Servicio
       </span>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5" id="servicio-chips">
@@ -69,7 +67,7 @@ import { siteConfig } from "../../config/site";
           class="cotiz-serv-chip active py-2 px-3 text-xs font-semibold text-left border transition-colors cursor-pointer rounded-md bg-zinc-800 text-white border-orange-500 flex items-center justify-between"
         >
           <span>Entrega de Arriendo</span>
-          <span class="text-[10px] text-orange-400 uppercase font-mono">Frecuente</span>
+          <span class="text-[10px] text-orange-400 uppercase font-bold tracking-wider">Frecuente</span>
         </button>
         <button
           type="button"
@@ -98,10 +96,10 @@ import { siteConfig } from "../../config/site";
     <!-- 3. Superficie estimada -->
     <div class="bg-zinc-800/50 p-3.5 rounded-lg border border-zinc-800">
       <div class="flex items-center justify-between mb-2">
-        <label for="cotizador-slider" class="text-xs font-mono text-zinc-400 uppercase">
+        <label for="cotizador-slider" class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
           03 / Superficie estimada
         </label>
-        <span class="text-xs font-mono font-bold text-white bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700" id="cotizador-m2-val">
+        <span class="text-xs font-bold text-white bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700" id="cotizador-m2-val">
           75 m²
         </span>
       </div>
@@ -114,7 +112,7 @@ import { siteConfig } from "../../config/site";
         value="75"
         aria-label="Superficie en metros cuadrados"
       />
-      <div class="flex justify-between text-[10px] font-mono text-zinc-500 mt-1">
+      <div class="flex justify-between text-[10px] text-zinc-500 mt-1">
         <span>30 m²</span>
         <span>150 m²</span>
         <span>+300 m²</span>
@@ -123,7 +121,7 @@ import { siteConfig } from "../../config/site";
 
     <!-- 4. Comuna en Concepción -->
     <div>
-      <label for="cotizador-comuna" class="block text-xs font-mono text-zinc-400 uppercase tracking-wider mb-1.5">
+      <label for="cotizador-comuna" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
         04 / Comuna
       </label>
       <select
@@ -147,7 +145,7 @@ import { siteConfig } from "../../config/site";
       <span aria-hidden="true">→</span>
     </button>
 
-    <p class="text-[11px] text-zinc-500 text-center pt-1 font-mono">
+    <p class="text-[11px] text-zinc-500 text-center pt-1 font-medium">
       Evaluación sin costo · Sin compromiso comercial
     </p>
 

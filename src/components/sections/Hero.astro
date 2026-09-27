@@ -14,7 +14,7 @@ const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeU
       <div class="lg:col-span-7">
         
         <!-- Regional Context Eyebrow -->
-        <span class="block font-mono text-[11px] sm:text-xs text-orange-400 uppercase tracking-widest mb-4">
+        <span class="block text-[11px] sm:text-xs font-bold text-orange-400 uppercase tracking-widest mb-4">
           Concepción / San Pedro de la Paz / Talcahuano / Chiguayante
         </span>
 
@@ -29,17 +29,17 @@ const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeU
         </p>
 
         <!-- Technical & Commercial Commitments -->
-        <div class="mt-8 border-t border-zinc-800 pt-6 space-y-3 font-mono text-xs text-zinc-400 max-w-lg">
+        <div class="mt-8 border-t border-zinc-800 pt-6 space-y-3 text-xs text-zinc-400 max-w-lg">
           <div class="flex items-baseline gap-3">
-            <span class="text-orange-400 font-bold">01</span>
+            <span class="text-orange-400 font-bold font-serif text-sm">01</span>
             <span class="text-zinc-300">Presupuesto inicial sin costo vía registro fotográfico o visita técnica.</span>
           </div>
           <div class="flex items-baseline gap-3">
-            <span class="text-orange-400 font-bold">02</span>
+            <span class="text-orange-400 font-bold font-serif text-sm">02</span>
             <span class="text-zinc-300">Personal con experiencia calificada en mantención, terminaciones y pintura.</span>
           </div>
           <div class="flex items-baseline gap-3">
-            <span class="text-orange-400 font-bold">03</span>
+            <span class="text-orange-400 font-bold font-serif text-sm">03</span>
             <span class="text-zinc-300">Entrega garantizada bajo estándar de recepción de corredoras e inmobiliarias.</span>
           </div>
         </div>
@@ -65,8 +65,8 @@ const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeU
         </div>
 
         <!-- Phone contact -->
-        <div class="mt-6 flex items-center gap-2 text-xs font-mono text-zinc-400">
-          <span>Llamadas de urgencia:</span>
+        <div class="mt-6 flex items-center gap-2 text-xs text-zinc-400">
+          <span>Llamadas directas y urgencias:</span>
           <a href={`tel:${siteConfig.contact.phone}`} class="text-white hover:text-orange-400 font-bold transition-colors">
             {siteConfig.contact.phoneDisplay}
           </a>
@@ -82,21 +82,21 @@ const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeU
     </div>
 
     <!-- Operational Data Strip (No generic hype numbers) -->
-    <div class="mt-16 pt-8 border-t border-zinc-800 grid grid-cols-2 md:grid-cols-4 gap-6 font-mono text-xs">
+    <div class="mt-16 pt-8 border-t border-zinc-800 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
       <div>
-        <span class="text-zinc-500 block uppercase tracking-wider">Zona de Cobertura</span>
+        <span class="text-zinc-500 block uppercase tracking-wider font-semibold">Zona de Cobertura</span>
         <span class="text-white font-bold text-sm mt-0.5 block">Gran Concepción</span>
       </div>
       <div>
-        <span class="text-zinc-500 block uppercase tracking-wider">Compromiso</span>
+        <span class="text-zinc-500 block uppercase tracking-wider font-semibold">Compromiso</span>
         <span class="text-white font-bold text-sm mt-0.5 block">Entrega Conforme</span>
       </div>
       <div>
-        <span class="text-zinc-500 block uppercase tracking-wider">Facturación</span>
+        <span class="text-zinc-500 block uppercase tracking-wider font-semibold">Facturación</span>
         <span class="text-white font-bold text-sm mt-0.5 block">Boleta o Factura</span>
       </div>
       <div>
-        <span class="text-zinc-500 block uppercase tracking-wider">Horario de Operación</span>
+        <span class="text-zinc-500 block uppercase tracking-wider font-semibold">Horario de Operación</span>
         <span class="text-white font-bold text-sm mt-0.5 block">{siteConfig.contact.hours}</span>
       </div>
     </div>
