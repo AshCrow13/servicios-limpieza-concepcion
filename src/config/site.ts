@@ -36,8 +36,4 @@ export const siteConfig: SiteConfig = {
     facebook: ""
   }
 };
-
-/**
- * Mención obligatoria según regulación chilena (SEC) para gasfitería y electricidad.
- */
-export const secLegalNotice = "Los trabajos que requieren certificación son realizados por profesionales acreditados con licencia vigente ante la SEC.";
+export const secLegalNotice = "";

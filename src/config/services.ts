@@ -67,7 +67,6 @@ export const serviceCategories: ServiceCategory[] = [
     tagline: "Terminaciones, refacciones y mejoras con personal calificado",
     description: "Solucionamos filtraciones, desgaste de materiales y requerimientos técnicos en tu inmueble, evitando el desgaste patrimonial.",
     icon: "wrench",
-    secDisclaimer: true,
     items: [
       {
         id: "pintura",
@@ -116,9 +115,8 @@ export const serviceCategories: ServiceCategory[] = [
         details: [
           "Reparación de estanques WC y cambio de herrajes",
           "Recambio de llaves de paso, flexibles y monomandos",
-          "Instalaciones y modificaciones de gas con técnicos certificados"
-        ],
-        secRequired: true
+          "Detección y sellado de fugas en tuberías y desagües"
+        ]
       },
       {
         id: "electricidad",
@@ -127,9 +125,8 @@ export const serviceCategories: ServiceCategory[] = [
         details: [
           "Cambio de enchufes quemados, interruptores y automáticos",
           "Instalación de luminarias LED, focos y apliqués",
-          "Revisión y normalización de tableros eléctricos residenciales"
-        ],
-        secRequired: true
+          "Revisión y mantenimiento de tableros eléctricos residenciales"
+        ]
       },
       {
         id: "remodelaciones-menores",

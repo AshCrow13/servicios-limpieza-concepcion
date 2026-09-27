@@ -1,7 +1,7 @@
 ---
 export interface Props {
   href?: string;
-  variant?: "primary" | "whatsapp" | "accent" | "outline" | "white";
+  variant?: "primary" | "whatsapp" | "accent" | "outline" | "white" | "secondary";
   size?: "sm" | "md" | "lg";
   isExternal?: boolean;
   class?: string;
@@ -32,6 +32,7 @@ const sizeStyles = {
 
 const variantStyles = {
   primary: "bg-zinc-900 hover:bg-zinc-800 text-white focus-visible:outline-zinc-900",
+  secondary: "border border-zinc-700 hover:border-zinc-300 bg-zinc-900 hover:bg-zinc-800 text-white focus-visible:outline-white",
   whatsapp: "bg-[#16a34a] hover:bg-[#15803d] text-white focus-visible:outline-[#16a34a]",
   accent: "bg-orange-600 hover:bg-orange-700 text-white focus-visible:outline-orange-600",
   outline: "border border-zinc-300 hover:border-zinc-900 bg-transparent text-zinc-900 focus-visible:outline-zinc-900",

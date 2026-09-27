@@ -30,8 +30,8 @@ export const trustPillars: TrustPillar[] = [
     icon: "clock"
   },
   {
-    title: "Personal Calificado y Seguro",
-    description: "Equipo de confianza, responsable y cuidadoso. Las faenas de gasfitería y electricidad que lo exigen cuentan con técnicos certificados SEC.",
+    title: "Personal Calificado y Confiable",
+    description: "Equipo responsable, puntual y cuidadoso con tu inmueble en cada etapa del trabajo.",
     icon: "shield"
   },
   {
