@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# Servicios de Aseo y Mantención — Gran Concepción
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Landing page estática para servicios de aseo profundo, mantención y reparación de propiedades en el Gran Concepción (Región del Biobío, Chile). Incluye un **Cotizador Express** interactivo integrado con WhatsApp, catálogo técnico de servicios, metodología de trabajo, cobertura comunal y SEO local (Schema.org `HomeAndConstructionBusiness` y meta tags geográficos).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Stack tecnológico
 
-## 🚀 Project Structure
+- **Astro** `^7.3.5`
+- **Tailwind CSS** `^4.3.3` (vía `@tailwindcss/vite`)
+- **TypeScript** `^6.0.3`
+- **Node.js** `>=22.12.0`
 
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura del proyecto
 
 ```text
-/
-├── public/
+├── public/                 # Favicons y robots.txt
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/
+│   │   ├── common/         # Botones, CotizadorExpress, SectionHeader, WhatsAppFloat
+│   │   └── sections/       # Header, Hero, Services, Process, WhyUs, Coverage, SocialFeed, FinalCTA, Footer
+│   ├── config/             # Datos del sitio (site.ts, services.ts, content.ts)
+│   ├── layouts/            # Layout base, SEO, JSON-LD y barra móvil de contacto
+│   ├── pages/              # Página principal (index.astro)
+│   ├── styles/             # Estilos globales y Tailwind (global.css)
+│   └── types/              # Definiciones TypeScript (index.ts)
+├── astro.config.mjs
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Personalización antes de publicar
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Antes de desplegar a producción, actualiza los datos reales del negocio en:
 
-Any static assets, like images, can be placed in the `public/` directory.
+- `src/config/site.ts`: número de WhatsApp, teléfono, correo electrónico, horario, enlaces de Instagram/Facebook y mensajes predefinidos.
+- `src/config/services.ts`: catálogo de servicios de aseo y mantención.
+- `src/config/content.ts`: pasos del proceso, pilares de confianza y sectores de cobertura.
+- `src/components/sections/SocialFeed.astro`: reemplazar las fotografías de stock por registros reales de trabajos realizados.
 
-## 🧞 Commands
+## Comandos
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Comando | Descripción |
+| :--- | :--- |
+| `npm install` | Instala las dependencias del proyecto |
+| `npm run dev` | Inicia el servidor de desarrollo en `localhost:4321` |
+| `npm run build` | Genera la compilación estática de producción en `./dist/` |
+| `npm run preview` | Previsualiza localmente la compilación de `./dist/` |
+| `npx astro check` | Verifica tipos de TypeScript y componentes `.astro` |

@@ -26,10 +26,7 @@ export const siteConfig: SiteConfig = {
     hours: "Lunes a Sábado: 08:30 - 19:00 hrs"
   },
   cta: {
-    whatsappDefaultMessage: "Hola, me gustaría cotizar un servicio de aseo y mantención para mi propiedad en Concepción.",
-    whatsappRentalMessage: "Hola, necesito cotizar el pack de entrega/recepción de arriendo en Concepción.",
-    whatsappSaleMessage: "Hola, me interesa preparar una propiedad para la venta en Concepción.",
-    whatsappBusinessMessage: "Hola, me gustaría cotizar servicios de aseo/mantención para una oficina o local comercial."
+    whatsappDefaultMessage: "Hola, me gustaría cotizar un servicio de aseo y mantención para mi propiedad en Concepción."
   },
   social: {
     instagram: "https://instagram.com",
@@ -38,4 +35,3 @@ export const siteConfig: SiteConfig = {
     facebookPage: "Aseo & Mantención Concepción"
   }
 };
-export const secLegalNotice = "";

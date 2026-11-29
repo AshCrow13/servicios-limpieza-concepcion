@@ -19,9 +19,6 @@ export interface SiteConfig {
   contact: SiteContact;
   cta: {
     whatsappDefaultMessage: string;
-    whatsappRentalMessage: string;
-    whatsappSaleMessage: string;
-    whatsappBusinessMessage: string;
   };
   social?: {
     instagram?: string;
@@ -36,7 +33,6 @@ export interface ServiceItem {
   name: string;
   summary: string;
   details?: string[];
-  secRequired?: boolean;
 }
 
 export interface ServiceCategory {
@@ -46,18 +42,6 @@ export interface ServiceCategory {
   description: string;
   icon: string;
   items: ServiceItem[];
-  secDisclaimer?: boolean;
-}
-
-export interface SolutionPack {
-  id: string;
-  badge: string;
-  title: string;
-  targetAudience: string;
-  description: string;
-  highlights: string[];
-  ctaLabel: string;
-  wspPreloadedMessage: string;
 }
 
 export interface ProcessStep {
