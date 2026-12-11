@@ -23,7 +23,7 @@ const isDark = theme === "dark";
 
 <div class={`max-w-3xl mb-12 sm:mb-16 ${alignClass} ${className}`}>
   {kicker && (
-    <span class="block text-xs font-bold uppercase tracking-widest text-orange-600 mb-3">
+    <span class={`block text-xs font-bold uppercase tracking-widest mb-3 ${isDark ? "text-orange-400" : "text-orange-700"}`}>
       {kicker}
     </span>
   )}

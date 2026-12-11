@@ -1,39 +1,37 @@
-# Servicios de Aseo y Mantención — Gran Concepción
+# Servicios de Aseo y Mantención - Gran Concepción (Demo de Portafolio)
 
-Landing page estática para servicios de aseo profundo, mantención y reparación de propiedades en el Gran Concepción (Región del Biobío, Chile). Incluye un **Cotizador Express** interactivo integrado con WhatsApp, catálogo técnico de servicios, metodología de trabajo, cobertura comunal y SEO local (Schema.org `HomeAndConstructionBusiness` y meta tags geográficos).
+Landing page estática y simulador interactivo de cotización para servicios de aseo profundo, terminaciones y mantención de propiedades en el Gran Concepción (Región del Biobío, Chile).
 
-## Stack tecnológico
+> **Nota de portafolio:** Proyecto conceptual de demostración. Los datos de contacto, estimaciones referenciales en CLP y fotografías de la galería corresponden a ejemplos ilustrativos.
 
-- **Astro** `^7.3.5`
-- **Tailwind CSS** `^4.3.3` (vía `@tailwindcss/vite`)
-- **TypeScript** `^6.0.3`
-- **Node.js** `>=22.12.0`
+## Stack y Decisiones Técnicas
+
+- **Astro `^7.3.5` (SSG):** Generación estática de HTML sin runtime de framework JS en cliente, con optimización de imágenes locales vía `astro:assets` (WebP responsivo) y `sitemap.xml` estático.
+- **Tailwind CSS `^4.3.3` (`@tailwindcss/vite`):** Tokens tipográficos declarados en `@theme` (`Fraunces` + `Plus Jakarta Sans`), diseño editorial limpio y contraste verificado bajo pautas WCAG AA.
+- **TypeScript estricto + Lógica pura testeable:** Cálculos de estimación, formateo CLP y generación de mensajes aislados en `src/utils/cotizador.ts` y cubiertos por tests unitarios nativos con `node:test`.
+- **Accesibilidad e Interactividad nativa:** Visor de galería implementado con `<dialog>` nativo, controles interactivos con `aria-pressed` / `aria-live`, navegación por teclado y soporte `prefers-reduced-motion`.
+- **SEO Local:** Schema.org `HomeAndConstructionBusiness`, meta tags geográficos (`CL-BI`), Open Graph completo (`og-image.png`), Twitter Card, `canonical` y `robots.txt`.
 
 ## Estructura del proyecto
 
 ```text
-├── public/                 # Favicons y robots.txt
+├── .github/workflows/      # CI automático (check, test, build)
+├── public/                 # Favicons, og-image.png y robots.txt
 ├── src/
+│   ├── assets/gallery/     # Imágenes locales optimizadas con astro:assets
 │   ├── components/
-│   │   ├── common/         # Botones, CotizadorExpress, SectionHeader, WhatsAppFloat
+│   │   ├── common/         # Button, CotizadorExpress, SectionHeader, SocialIcon, WhatsAppFloat
 │   │   └── sections/       # Header, Hero, Services, Process, WhyUs, Coverage, SocialFeed, FinalCTA, Footer
-│   ├── config/             # Datos del sitio (site.ts, services.ts, content.ts)
+│   ├── config/             # Datos desacoplados (site.ts, services.ts, content.ts)
 │   ├── layouts/            # Layout base, SEO, JSON-LD y barra móvil de contacto
-│   ├── pages/              # Página principal (index.astro)
-│   ├── styles/             # Estilos globales y Tailwind (global.css)
-│   └── types/              # Definiciones TypeScript (index.ts)
+│   ├── pages/              # index.astro, 404.astro y sitemap.xml.ts
+│   ├── styles/             # Estilos globales y Tailwind v4 @theme (global.css)
+│   ├── types/              # Definiciones TypeScript (index.ts)
+│   └── utils/              # Lógica pura del cotizador (cotizador.ts)
+├── tests/                  # Pruebas unitarias (cotizador.test.mjs)
 ├── astro.config.mjs
 └── package.json
 ```
-
-## Personalización antes de publicar
-
-Antes de desplegar a producción, actualiza los datos reales del negocio en:
-
-- `src/config/site.ts`: número de WhatsApp, teléfono, correo electrónico, horario, enlaces de Instagram/Facebook y mensajes predefinidos.
-- `src/config/services.ts`: catálogo de servicios de aseo y mantención.
-- `src/config/content.ts`: pasos del proceso, pilares de confianza y sectores de cobertura.
-- `src/components/sections/SocialFeed.astro`: reemplazar las fotografías de stock por registros reales de trabajos realizados.
 
 ## Comandos
 
@@ -41,6 +39,7 @@ Antes de desplegar a producción, actualiza los datos reales del negocio en:
 | :--- | :--- |
 | `npm install` | Instala las dependencias del proyecto |
 | `npm run dev` | Inicia el servidor de desarrollo en `localhost:4321` |
+| `npm run check` | Verifica tipos de TypeScript y componentes `.astro` (`astro check`) |
+| `npm test` | Ejecuta las pruebas unitarias nativas (`node --test`) |
 | `npm run build` | Genera la compilación estática de producción en `./dist/` |
 | `npm run preview` | Previsualiza localmente la compilación de `./dist/` |
-| `npx astro check` | Verifica tipos de TypeScript y componentes `.astro` |

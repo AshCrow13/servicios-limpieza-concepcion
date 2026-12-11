@@ -4,9 +4,7 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "aseo",
     title: "1. Aseo de Propiedades",
-    tagline: "Limpieza profunda y exhaustiva para hogares, mudanzas y empresas",
     description: "Servicio técnico realizado con maquinaria y productos especializados para retirar suciedad acumulada, grasa pesada, sarro y polvo fino de obra.",
-    icon: "sparkles",
     items: [
       {
         id: "aseo-residencial",
@@ -64,9 +62,7 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "mantencion",
     title: "2. Mantención y Reparación",
-    tagline: "Terminaciones, refacciones y mejoras con personal calificado",
     description: "Solucionamos filtraciones, desgaste de materiales y requerimientos técnicos en tu inmueble, evitando el desgaste patrimonial.",
-    icon: "wrench",
     items: [
       {
         id: "pintura",

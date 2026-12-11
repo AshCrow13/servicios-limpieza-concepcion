@@ -1,132 +1,157 @@
 ---
 import { siteConfig } from "../../config/site";
+import {
+  DEFAULT_M2,
+  INMUEBLES,
+  MAX_M2,
+  MIN_M2,
+  SERVICIOS,
+  STEP_M2,
+  buildQuoteMessage,
+  buildWhatsAppUrl,
+  calculateEstimate,
+  formatCLP,
+} from "../../utils/cotizador";
+
+const initialInmueble = INMUEBLES[0].value;
+const initialServicio = SERVICIOS[0];
+const initialComuna = siteConfig.coverageAreas[0];
+
+const initialEstimate = calculateEstimate({
+  inmueble: initialInmueble,
+  servicioId: initialServicio.id,
+  m2: DEFAULT_M2,
+});
+
+const initialMessage = buildQuoteMessage({
+  inmueble: initialInmueble,
+  servicioLabel: initialServicio.value,
+  comuna: initialComuna,
+  estimate: initialEstimate,
+});
+
+const initialWhatsappUrl = buildWhatsAppUrl(
+  siteConfig.contact.whatsapp,
+  initialMessage,
+);
 ---
 
 <div class="bg-zinc-900 text-white rounded-xl border border-zinc-800 p-6 sm:p-7 shadow-xl">
   <!-- Header -->
   <div class="flex items-baseline justify-between border-b border-zinc-800 pb-4 mb-5">
     <div>
-      <h3 class="text-sm font-bold uppercase tracking-wider text-white">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-white">
         Simulador de Requerimiento
-      </h3>
+      </h2>
       <p class="text-xs text-zinc-400 mt-0.5">
-        Configura los datos del inmueble para una estimación directa
+        Configura los datos del inmueble para obtener una estimación en vivo
       </p>
     </div>
-    
   </div>
 
-  <form id="cotizador-form" data-whatsapp={siteConfig.contact.whatsapp} class="space-y-4" onsubmit="return false;">
-    
+  <form id="cotizador-form" data-whatsapp={siteConfig.contact.whatsapp} class="space-y-4">
     <!-- 1. Tipo de inmueble -->
     <div>
-      <span class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+      <span id="label-inmueble" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
         01 / Inmueble
       </span>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="inmueble-chips">
-        <button
-          type="button"
-          data-value="Departamento"
-          class="cotiz-chip active py-2 px-2 text-xs font-semibold text-center border transition-colors cursor-pointer rounded-md bg-zinc-100 text-zinc-950 border-zinc-100"
-        >
-          Departamento
-        </button>
-        <button
-          type="button"
-          data-value="Casa"
-          class="cotiz-chip py-2 px-2 text-xs font-semibold text-center border transition-colors cursor-pointer rounded-md bg-zinc-800 text-zinc-300 border-zinc-700 hover:border-zinc-500"
-        >
-          Casa
-        </button>
-        <button
-          type="button"
-          data-value="Oficina"
-          class="cotiz-chip py-2 px-2 text-xs font-semibold text-center border transition-colors cursor-pointer rounded-md bg-zinc-800 text-zinc-300 border-zinc-700 hover:border-zinc-500"
-        >
-          Oficina
-        </button>
-        <button
-          type="button"
-          data-value="Local Comercial"
-          class="cotiz-chip py-2 px-2 text-xs font-semibold text-center border transition-colors cursor-pointer rounded-md bg-zinc-800 text-zinc-300 border-zinc-700 hover:border-zinc-500"
-        >
-          Local
-        </button>
+      <div
+        class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"
+        id="inmueble-chips"
+        role="group"
+        aria-labelledby="label-inmueble"
+      >
+        {INMUEBLES.map((item, idx) => {
+          const isActive = idx === 0;
+          return (
+            <button
+              type="button"
+              data-value={item.value}
+              aria-pressed={isActive ? "true" : "false"}
+              class={`cotiz-chip py-2 px-2 text-xs font-semibold text-center border transition-colors cursor-pointer rounded-md ${
+                isActive
+                  ? "active bg-zinc-100 text-zinc-950 border-zinc-100"
+                  : "bg-zinc-800 text-zinc-300 border-zinc-700 hover:border-zinc-500"
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
       </div>
     </div>
 
     <!-- 2. Servicio Principal -->
     <div>
-      <span class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+      <span id="label-servicio" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
         02 / Servicio
       </span>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5" id="servicio-chips">
-        <button
-          type="button"
-          data-value="Pack Entrega de Arriendo"
-          class="cotiz-serv-chip active py-2 px-3 text-xs font-semibold text-left border transition-colors cursor-pointer rounded-md bg-zinc-800 text-white border-orange-500 flex items-center justify-between"
-        >
-          <span>Entrega de Arriendo</span>
-          <span class="text-[10px] text-orange-400 uppercase font-bold tracking-wider">Frecuente</span>
-        </button>
-        <button
-          type="button"
-          data-value="Aseo Profundo Integral"
-          class="cotiz-serv-chip py-2 px-3 text-xs font-semibold text-left border transition-colors cursor-pointer rounded-md bg-zinc-800/60 text-zinc-400 border-zinc-700 hover:border-zinc-500 flex items-center justify-between"
-        >
-          <span>Aseo Profundo</span>
-        </button>
-        <button
-          type="button"
-          data-value="Pintura y Reparación de Muros"
-          class="cotiz-serv-chip py-2 px-3 text-xs font-semibold text-left border transition-colors cursor-pointer rounded-md bg-zinc-800/60 text-zinc-400 border-zinc-700 hover:border-zinc-500 flex items-center justify-between"
-        >
-          <span>Pintura & Terminaciones</span>
-        </button>
-        <button
-          type="button"
-          data-value="Mantención y Reparaciones Generales"
-          class="cotiz-serv-chip py-2 px-3 text-xs font-semibold text-left border transition-colors cursor-pointer rounded-md bg-zinc-800/60 text-zinc-400 border-zinc-700 hover:border-zinc-500 flex items-center justify-between"
-        >
-          <span>Gasfitería / Electricidad</span>
-        </button>
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"
+        id="servicio-chips"
+        role="group"
+        aria-labelledby="label-servicio"
+      >
+        {SERVICIOS.map((item, idx) => {
+          const isActive = idx === 0;
+          return (
+            <button
+              type="button"
+              data-id={item.id}
+              data-value={item.value}
+              aria-pressed={isActive ? "true" : "false"}
+              class={`cotiz-serv-chip py-2 px-3 text-xs font-semibold text-left border transition-colors cursor-pointer rounded-md flex items-center justify-between ${
+                isActive
+                  ? "active bg-zinc-800 text-white border-orange-500"
+                  : "bg-zinc-800/60 text-zinc-300 border-zinc-700 hover:border-zinc-500"
+              }`}
+            >
+              <span>{item.label}</span>
+              {item.badge && (
+                <span class="text-[10px] text-orange-400 uppercase font-bold tracking-wider">
+                  {item.badge}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
     </div>
 
     <!-- 3. Superficie estimada -->
     <div class="bg-zinc-800/50 p-3.5 rounded-lg border border-zinc-800">
       <div class="flex items-center justify-between mb-2">
-        <label for="cotizador-slider" class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+        <label for="cotizador-slider" class="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
           03 / Superficie estimada
         </label>
         <span class="text-xs font-bold text-white bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700" id="cotizador-m2-val">
-          75 m²
+          {initialEstimate.m2Label}
         </span>
       </div>
       <input
         type="range"
         id="cotizador-slider"
-        min="30"
-        max="300"
-        step="5"
-        value="75"
+        min={MIN_M2}
+        max={MAX_M2}
+        step={STEP_M2}
+        value={DEFAULT_M2}
         aria-label="Superficie en metros cuadrados"
       />
-      <div class="flex justify-between text-[10px] text-zinc-500 mt-1">
-        <span>30 m²</span>
+      <div class="flex justify-between text-[10px] text-zinc-400 mt-1">
+        <span>{MIN_M2} m²</span>
         <span>150 m²</span>
-        <span>+300 m²</span>
+        <span>+{MAX_M2} m²</span>
       </div>
     </div>
 
     <!-- 4. Comuna en Concepción -->
     <div>
-      <label for="cotizador-comuna" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
+      <label for="cotizador-comuna" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
         04 / Comuna
       </label>
       <select
         id="cotizador-comuna"
-        class="w-full bg-zinc-800 border border-zinc-700 rounded-md py-2 px-3 text-xs text-white font-medium focus:outline-orange-500 cursor-pointer"
+        class="w-full bg-zinc-800 border border-zinc-700 rounded-md py-2 px-3 text-xs text-white font-medium cursor-pointer"
       >
         {siteConfig.coverageAreas.map((comuna) => (
           <option value={comuna}>{comuna}</option>
@@ -135,78 +160,198 @@ import { siteConfig } from "../../config/site";
       </select>
     </div>
 
-    <!-- Submit CTA Button -->
-    <button
-      type="button"
-      id="cotizador-submit-btn"
-      class="w-full mt-2 bg-[#16a34a] hover:bg-[#15803d] active:bg-[#15803d] text-white py-3 px-4 rounded-md font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
-    >
-      <span>Consultar disponibilidad en WhatsApp</span>
-      <span aria-hidden="true">→</span>
-    </button>
+    <!-- Live Estimate Output -->
+    <div class="bg-zinc-950/90 border border-zinc-800 rounded-lg p-3.5 space-y-2" aria-live="polite">
+      <div class="flex items-baseline justify-between gap-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+          Estimación referencial
+        </span>
+        <span id="cotizador-estimate-duration" class="text-[11px] font-semibold text-orange-400">
+          {initialEstimate.estimatedDuration}
+        </span>
+      </div>
+      <p id="cotizador-estimate-range" class="font-serif text-lg sm:text-xl font-bold text-white">
+        {formatCLP(initialEstimate.minCLP)} – {formatCLP(initialEstimate.maxCLP)} CLP
+      </p>
+      <p class="text-[11px] text-zinc-400">
+        Valores referenciales para demostración · Sujeto a evaluación técnica
+      </p>
+    </div>
 
-    <p class="text-[11px] text-zinc-500 text-center pt-1 font-medium">
-      Evaluación sin costo · Sin compromiso comercial
-    </p>
+    <!-- Live Generated Message Preview -->
+    <div class="bg-zinc-950/60 border border-zinc-800 rounded-lg p-3">
+      <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
+        Vista previa del resumen generado
+      </span>
+      <p
+        id="cotizador-preview-text"
+        class="text-[11px] text-zinc-300 leading-relaxed whitespace-pre-line font-sans"
+      >
+        {initialMessage}
+      </p>
+    </div>
 
+    <!-- Actions: Copy Summary + Demo WhatsApp Link -->
+    <div class="space-y-2 pt-1">
+      <button
+        type="button"
+        id="cotizador-copy-btn"
+        class="w-full bg-[#15803d] hover:bg-[#166534] active:bg-[#166534] text-white py-3 px-4 rounded-md font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+      >
+        <span id="cotizador-copy-label">Copiar resumen de cotización</span>
+      </button>
+
+      <p
+        id="cotizador-copy-status"
+        class="sr-only"
+        aria-live="polite"
+      ></p>
+
+      <a
+        id="cotizador-wa-link"
+        href={initialWhatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-2.5 px-4 rounded-md font-semibold text-xs flex items-center justify-center gap-2 border border-zinc-700 transition-colors"
+      >
+        <span>Abrir en WhatsApp (demo)</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
   </form>
 </div>
 
 <script>
+  import {
+    DEFAULT_M2,
+    SERVICIOS,
+    buildQuoteMessage,
+    buildWhatsAppUrl,
+    calculateEstimate,
+    formatCLP,
+    type InmuebleType,
+    type ServicioId,
+  } from "../../utils/cotizador";
+
   const form = document.getElementById("cotizador-form");
-  const whatsappPhone = form?.getAttribute("data-whatsapp") || "56912345678";
+  const whatsappPhone = form?.getAttribute("data-whatsapp") ?? "";
   const slider = document.getElementById("cotizador-slider") as HTMLInputElement | null;
   const m2Val = document.getElementById("cotizador-m2-val");
-  const inmuebleChips = document.querySelectorAll("#inmueble-chips .cotiz-chip");
-  const servicioChips = document.querySelectorAll("#servicio-chips .cotiz-serv-chip");
+  const inmuebleChips = document.querySelectorAll<HTMLButtonElement>("#inmueble-chips .cotiz-chip");
+  const servicioChips = document.querySelectorAll<HTMLButtonElement>("#servicio-chips .cotiz-serv-chip");
   const comunaSelect = document.getElementById("cotizador-comuna") as HTMLSelectElement | null;
-  const submitBtn = document.getElementById("cotizador-submit-btn");
+  const estimateRangeEl = document.getElementById("cotizador-estimate-range");
+  const estimateDurationEl = document.getElementById("cotizador-estimate-duration");
+  const previewTextEl = document.getElementById("cotizador-preview-text");
+  const copyBtn = document.getElementById("cotizador-copy-btn");
+  const copyLabelEl = document.getElementById("cotizador-copy-label");
+  const copyStatusEl = document.getElementById("cotizador-copy-status");
+  const waLinkEl = document.getElementById("cotizador-wa-link") as HTMLAnchorElement | null;
 
-  let selectedInmueble = "Departamento";
-  let selectedServicio = "Pack Entrega de Arriendo";
+  let selectedInmueble: InmuebleType = "Departamento";
+  let selectedServicioId: ServicioId = SERVICIOS[0].id;
+  let selectedServicioLabel: string = SERVICIOS[0].value;
+  let currentMessage = "";
+  let copyTimer: number | undefined;
 
-  // Slider change
-  if (slider && m2Val) {
-    slider.addEventListener("input", () => {
-      m2Val.textContent = `${slider.value} m²`;
+  const updateCotizador = () => {
+    const m2 = slider ? Number(slider.value) : DEFAULT_M2;
+    const comuna = comunaSelect ? comunaSelect.value : "Concepción";
+
+    const estimate = calculateEstimate({
+      inmueble: selectedInmueble,
+      servicioId: selectedServicioId,
+      m2,
+    });
+
+    currentMessage = buildQuoteMessage({
+      inmueble: selectedInmueble,
+      servicioLabel: selectedServicioLabel,
+      comuna,
+      estimate,
+    });
+
+    if (m2Val) m2Val.textContent = estimate.m2Label;
+    if (estimateRangeEl) {
+      estimateRangeEl.textContent = `${formatCLP(estimate.minCLP)} – ${formatCLP(estimate.maxCLP)} CLP`;
+    }
+    if (estimateDurationEl) {
+      estimateDurationEl.textContent = estimate.estimatedDuration;
+    }
+    if (previewTextEl) {
+      previewTextEl.textContent = currentMessage;
+    }
+    if (waLinkEl && whatsappPhone) {
+      waLinkEl.href = buildWhatsAppUrl(whatsappPhone, currentMessage);
+    }
+  };
+
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
     });
   }
 
-  // Inmueble chip select
+  if (slider) {
+    slider.addEventListener("input", updateCotizador);
+  }
+
+  if (comunaSelect) {
+    comunaSelect.addEventListener("change", updateCotizador);
+  }
+
   inmuebleChips.forEach((chip) => {
     chip.addEventListener("click", () => {
       inmuebleChips.forEach((c) => {
+        c.setAttribute("aria-pressed", "false");
         c.classList.remove("active", "bg-zinc-100", "text-zinc-950", "border-zinc-100");
         c.classList.add("bg-zinc-800", "text-zinc-300", "border-zinc-700");
       });
+      chip.setAttribute("aria-pressed", "true");
       chip.classList.add("active", "bg-zinc-100", "text-zinc-950", "border-zinc-100");
       chip.classList.remove("bg-zinc-800", "text-zinc-300", "border-zinc-700");
-      selectedInmueble = chip.getAttribute("data-value") || "Departamento";
+      selectedInmueble = (chip.getAttribute("data-value") as InmuebleType) || "Departamento";
+      updateCotizador();
     });
   });
 
-  // Servicio chip select
   servicioChips.forEach((chip) => {
     chip.addEventListener("click", () => {
       servicioChips.forEach((c) => {
-        c.classList.remove("active", "border-orange-500", "text-white");
-        c.classList.add("border-zinc-700", "text-zinc-400");
+        c.setAttribute("aria-pressed", "false");
+        c.classList.remove("active", "bg-zinc-800", "border-orange-500", "text-white");
+        c.classList.add("bg-zinc-800/60", "border-zinc-700", "text-zinc-300");
       });
-      chip.classList.add("active", "border-orange-500", "text-white");
-      chip.classList.remove("border-zinc-700", "text-zinc-400");
-      selectedServicio = chip.getAttribute("data-value") || "Pack Entrega de Arriendo";
+      chip.setAttribute("aria-pressed", "true");
+      chip.classList.add("active", "bg-zinc-800", "border-orange-500", "text-white");
+      chip.classList.remove("bg-zinc-800/60", "border-zinc-700", "text-zinc-300");
+      selectedServicioId = (chip.getAttribute("data-id") as ServicioId) || SERVICIOS[0].id;
+      selectedServicioLabel = chip.getAttribute("data-value") || SERVICIOS[0].value;
+      updateCotizador();
     });
   });
 
-  // Submit action
-  if (submitBtn) {
-    submitBtn.addEventListener("click", () => {
-      const m2 = slider ? slider.value : "75";
-      const comuna = comunaSelect ? comunaSelect.value : "Concepción";
-      const message = `Hola! Me gustaría cotizar para un/a *${selectedInmueble}* de aprox. *${m2} m²* en *${comuna}*.\n\nServicio de interés: *${selectedServicio}*.\n\n¿Tienen disponibilidad para coordinar visita técnica o presupuesto?`;
-      
-      const targetUrl = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
-      window.open(targetUrl, "_blank", "noopener,noreferrer");
+  if (copyBtn && copyLabelEl) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard?.writeText) {
+          throw new Error("Clipboard API unavailable");
+        }
+        await navigator.clipboard.writeText(currentMessage);
+        copyLabelEl.textContent = "Resumen copiado ✓";
+        if (copyStatusEl) copyStatusEl.textContent = "Resumen de cotización copiado al portapapeles.";
+      } catch {
+        copyLabelEl.textContent = "No se pudo copiar";
+        if (copyStatusEl) copyStatusEl.textContent = "No se pudo copiar el resumen.";
+      }
+
+      if (copyTimer) window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyLabelEl.textContent = "Copiar resumen de cotización";
+        if (copyStatusEl) copyStatusEl.textContent = "";
+      }, 2200);
     });
   }
+
+  updateCotizador();
 </script>

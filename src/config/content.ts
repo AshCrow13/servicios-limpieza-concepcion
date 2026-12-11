@@ -26,23 +26,19 @@ export const processSteps: ProcessStep[] = [
 export const trustPillars: TrustPillar[] = [
   {
     title: "Puntualidad y Compromiso",
-    description: "Respetamos los días y horarios pactados de inicio y término para que puedas organizar tu mudanza, entrega o apertura sin atrasos.",
-    icon: "clock"
+    description: "Respetamos los días y horarios pactados de inicio y término para que puedas organizar tu mudanza, entrega o apertura sin atrasos."
   },
   {
     title: "Personal Calificado y Confiable",
-    description: "Equipo responsable, puntual y cuidadoso con tu inmueble en cada etapa del trabajo.",
-    icon: "shield"
+    description: "Equipo responsable, puntual y cuidadoso con tu inmueble en cada etapa del trabajo."
   },
   {
     title: "Cuidado y Limpieza del Espacio",
-    description: "Protegemos tus pisos, zócalos y mobiliario antes de iniciar cualquier arreglo. Al terminar el trabajo, entregamos el lugar ordenado y limpio.",
-    icon: "sparkles"
+    description: "Protegemos tus pisos, zócalos y mobiliario antes de iniciar cualquier arreglo. Al terminar el trabajo, entregamos el lugar ordenado y limpio."
   },
   {
     title: "Presupuestos Transparentes",
-    description: "Sabrás exactamente qué incluye cada servicio desde el inicio. Facturación formal disponible para empresas, corredoras y particulares.",
-    icon: "file-check"
+    description: "Sabrás exactamente qué incluye cada servicio desde el inicio. Facturación formal disponible para empresas, corredoras y particulares."
   }
 ];
 

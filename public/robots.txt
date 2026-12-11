@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aseoymantencion.cl/sitemap-index.xml
+Sitemap: https://aseoymantencion.cl/sitemap.xml

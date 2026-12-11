@@ -1,0 +1,38 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/sections/Header.astro";
+import Footer from "../components/sections/Footer.astro";
+import Button from "../components/common/Button.astro";
+---
+
+<Layout
+  title="Página no encontrada (404) | Servicios de Aseo y Mantención"
+  description="La página solicitada no existe o fue movida. Vuelve al inicio para explorar nuestros servicios y cotizador."
+  noindex={true}
+>
+  <Header />
+
+  <main id="contenido-principal" class="flex-grow flex items-center justify-center bg-zinc-950 text-white py-24 px-4 sm:px-6 lg:px-8 border-b border-zinc-800">
+    <div class="max-w-xl w-full text-center">
+      <span class="block text-xs font-bold text-orange-400 uppercase tracking-widest mb-3">
+        Error 404
+      </span>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-white mb-4">
+        Página no encontrada
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-8">
+        La ruta que intentas visitar no existe o fue reubicada. Puedes volver a la portada para revisar el catálogo técnico o usar el simulador de cotización.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <Button href="/" variant="white" size="lg">
+          Volver al inicio
+        </Button>
+        <Button href="/#servicios" variant="secondary" size="lg">
+          Ver catálogo de servicios
+        </Button>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

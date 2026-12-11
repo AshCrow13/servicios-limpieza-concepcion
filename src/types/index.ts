@@ -4,27 +4,28 @@ export interface SiteContact {
   phone: string;
   phoneDisplay: string;
   email: string;
-  address: string;
   hours: string;
+  openingHoursSchema: string;
 }
 
 export interface SiteConfig {
   name: string;
-  tagline: string;
   description: string;
   city: string;
   region: string;
   country: string;
+  isDemo: boolean;
+  demoNotice: string;
   coverageAreas: string[];
   contact: SiteContact;
   cta: {
     whatsappDefaultMessage: string;
   };
-  social?: {
-    instagram?: string;
-    facebook?: string;
-    instagramHandle?: string;
-    facebookPage?: string;
+  social: {
+    instagram: string;
+    facebook: string;
+    instagramHandle: string;
+    facebookPage: string;
   };
 }
 
@@ -38,9 +39,7 @@ export interface ServiceItem {
 export interface ServiceCategory {
   id: "aseo" | "mantencion";
   title: string;
-  tagline: string;
   description: string;
-  icon: string;
   items: ServiceItem[];
 }
 
@@ -53,5 +52,4 @@ export interface ProcessStep {
 export interface TrustPillar {
   title: string;
   description: string;
-  icon: string;
 }
