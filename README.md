@@ -2,6 +2,8 @@
 
 Landing page estática y simulador interactivo de cotización para servicios de aseo profundo, terminaciones y mantención de propiedades en el Gran Concepción (Región del Biobío, Chile).
 
+**Demo en vivo:** [servicios-limpieza-concepcion.ashcrow13.workers.dev](https://servicios-limpieza-concepcion.ashcrow13.workers.dev)
+
 > **Nota de portafolio:** Proyecto conceptual de demostración. Los datos de contacto, estimaciones referenciales en CLP y fotografías de la galería corresponden a ejemplos ilustrativos.
 
 ## Stack y Decisiones Técnicas
@@ -46,9 +48,9 @@ Landing page estática y simulador interactivo de cotización para servicios de 
 | `npm run build` | Genera la compilación estática de producción en `./dist/` |
 | `npm run preview` | Previsualiza localmente la compilación de `./dist/` |
 
-## Despliegue estático (Cloudflare Pages)
+## Despliegue estático (Cloudflare Workers Static Assets)
 
 - **Build command:** `npm run build`
-- **Build output directory:** `dist`
+- **Deploy command:** `npx wrangler deploy` (configurado vía `wrangler.jsonc` con `directory: "./dist"` y `not_found_handling: "404-page"`)
 - **Variable de entorno:** `NODE_VERSION = 24`
-- `astro.config.mjs` detecta automáticamente `CF_PAGES_URL` para generar `canonical`, Open Graph y `sitemap.xml` con la URL pública del despliegue, y `public/_headers` aplica cabeceras de seguridad HTTP.
+- `astro.config.mjs` usa por defecto `https://servicios-limpieza-concepcion.ashcrow13.workers.dev` (o `SITE_URL` / `CF_PAGES_URL` si se sobreescribe) para generar `canonical`, Open Graph y `sitemap.xml`, y `public/_headers` aplica cabeceras de seguridad HTTP.

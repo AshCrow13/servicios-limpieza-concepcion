@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.CF_PAGES_URL || process.env.SITE_URL || "https://aseoymantencion.cl",
+  site: process.env.CF_PAGES_URL || process.env.SITE_URL || "https://servicios-limpieza-concepcion.ashcrow13.workers.dev",
   vite: {
     plugins: [tailwindcss()]
   }
