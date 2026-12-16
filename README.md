@@ -45,3 +45,10 @@ Landing page estática y simulador interactivo de cotización para servicios de 
 | `npm test` | Ejecuta las pruebas unitarias nativas (`node --test`) |
 | `npm run build` | Genera la compilación estática de producción en `./dist/` |
 | `npm run preview` | Previsualiza localmente la compilación de `./dist/` |
+
+## Despliegue estático (Cloudflare Pages)
+
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Variable de entorno:** `NODE_VERSION = 24`
+- `astro.config.mjs` detecta automáticamente `CF_PAGES_URL` para generar `canonical`, Open Graph y `sitemap.xml` con la URL pública del despliegue, y `public/_headers` aplica cabeceras de seguridad HTTP.
