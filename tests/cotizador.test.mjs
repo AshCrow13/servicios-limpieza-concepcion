@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  DEFAULT_M2,
   MAX_M2,
   MIN_M2,
   buildQuoteMessage,
@@ -99,4 +100,42 @@ test("buildQuoteMessage includes all selected fields and formatted CLP range", (
 test("buildWhatsAppUrl cleans phone digits and encodes message text", () => {
   const url = buildWhatsAppUrl("+56 9 1234-5678", "Hola Concepción!");
   assert.equal(url, "https://wa.me/56912345678?text=Hola%20Concepci%C3%B3n!");
+});
+
+test("calculateEstimate falls back to DEFAULT_M2 when m2 is NaN or Infinity", () => {
+  const defaultEst = calculateEstimate({
+    inmueble: "Departamento",
+    servicioId: "entrega-arriendo",
+    m2: DEFAULT_M2,
+  });
+
+  const nanEst = calculateEstimate({
+    inmueble: "Departamento",
+    servicioId: "entrega-arriendo",
+    m2: Number.NaN,
+  });
+  assert.deepEqual(nanEst, defaultEst);
+
+  const infEst = calculateEstimate({
+    inmueble: "Departamento",
+    servicioId: "entrega-arriendo",
+    m2: Number.POSITIVE_INFINITY,
+  });
+  assert.deepEqual(infEst, defaultEst);
+});
+
+test("calculateEstimate falls back to default service when servicioId is invalid", () => {
+  const defaultServiceEst = calculateEstimate({
+    inmueble: "Casa",
+    servicioId: "entrega-arriendo",
+    m2: 80,
+  });
+
+  const invalidServiceEst = calculateEstimate({
+    inmueble: "Casa",
+    servicioId: /** @type {any} */ ("servicio-inexistente"),
+    m2: 80,
+  });
+
+  assert.deepEqual(invalidServiceEst, defaultServiceEst);
 });

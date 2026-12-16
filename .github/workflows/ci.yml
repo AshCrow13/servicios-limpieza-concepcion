@@ -32,3 +32,6 @@ jobs:
 
       - name: Build static site
         run: npm run build
+
+      - name: Run build smoke tests
+        run: node --test tests/build-smoke.test.mjs

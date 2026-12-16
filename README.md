@@ -33,7 +33,9 @@ Landing page estática y simulador interactivo de cotización para servicios de 
 └── package.json
 ```
 
-## Comandos
+## Requisitos y Comandos
+
+- **Node.js:** `>= 22.18.0` (declarado en `package.json` `engines.node`).
 
 | Comando | Descripción |
 | :--- | :--- |

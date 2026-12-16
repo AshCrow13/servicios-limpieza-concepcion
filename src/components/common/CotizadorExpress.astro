@@ -68,7 +68,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
               type="button"
               data-value={item.value}
               aria-pressed={isActive ? "true" : "false"}
-              class={`cotiz-chip py-2 px-2 text-xs font-semibold text-center border transition-colors cursor-pointer rounded-md ${
+              class={`cotiz-chip min-h-[44px] min-w-[44px] py-2 px-2 text-xs font-semibold text-center border transition-colors cursor-pointer rounded-md ${
                 isActive
                   ? "active bg-zinc-100 text-zinc-950 border-zinc-100"
                   : "bg-zinc-800 text-zinc-300 border-zinc-700 hover:border-zinc-500"
@@ -100,7 +100,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
               data-id={item.id}
               data-value={item.value}
               aria-pressed={isActive ? "true" : "false"}
-              class={`cotiz-serv-chip py-2 px-3 text-xs font-semibold text-left border transition-colors cursor-pointer rounded-md flex items-center justify-between ${
+              class={`cotiz-serv-chip min-h-[44px] min-w-[44px] py-2 px-3 text-xs font-semibold text-left border transition-colors cursor-pointer rounded-md flex items-center justify-between ${
                 isActive
                   ? "active bg-zinc-800 text-white border-orange-500"
                   : "bg-zinc-800/60 text-zinc-300 border-zinc-700 hover:border-zinc-500"
@@ -161,7 +161,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
     </div>
 
     <!-- Live Estimate Output -->
-    <div class="bg-zinc-950/90 border border-zinc-800 rounded-lg p-3.5 space-y-2" aria-live="polite">
+    <div class="bg-zinc-950/90 border border-zinc-800 rounded-lg p-3.5 space-y-2">
       <div class="flex items-baseline justify-between gap-2">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
           Estimación referencial
@@ -176,6 +176,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
       <p class="text-[11px] text-zinc-400">
         Valores referenciales para demostración · Sujeto a evaluación técnica
       </p>
+      <p id="cotizador-estimate-live" class="sr-only" aria-live="polite"></p>
     </div>
 
     <!-- Live Generated Message Preview -->
@@ -242,6 +243,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
   const comunaSelect = document.getElementById("cotizador-comuna") as HTMLSelectElement | null;
   const estimateRangeEl = document.getElementById("cotizador-estimate-range");
   const estimateDurationEl = document.getElementById("cotizador-estimate-duration");
+  const estimateLiveEl = document.getElementById("cotizador-estimate-live");
   const previewTextEl = document.getElementById("cotizador-preview-text");
   const copyBtn = document.getElementById("cotizador-copy-btn");
   const copyLabelEl = document.getElementById("cotizador-copy-label");
@@ -254,7 +256,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
   let currentMessage = "";
   let copyTimer: number | undefined;
 
-  const updateCotizador = () => {
+  const updateCotizador = (announce = true) => {
     const m2 = slider ? Number(slider.value) : DEFAULT_M2;
     const comuna = comunaSelect ? comunaSelect.value : "Concepción";
 
@@ -271,12 +273,17 @@ const initialWhatsappUrl = buildWhatsAppUrl(
       estimate,
     });
 
+    const formattedRange = `${formatCLP(estimate.minCLP)} – ${formatCLP(estimate.maxCLP)} CLP`;
+
     if (m2Val) m2Val.textContent = estimate.m2Label;
     if (estimateRangeEl) {
-      estimateRangeEl.textContent = `${formatCLP(estimate.minCLP)} – ${formatCLP(estimate.maxCLP)} CLP`;
+      estimateRangeEl.textContent = formattedRange;
     }
     if (estimateDurationEl) {
       estimateDurationEl.textContent = estimate.estimatedDuration;
+    }
+    if (announce && estimateLiveEl) {
+      estimateLiveEl.textContent = `Estimación para ${estimate.m2Label}: ${formattedRange}, ${estimate.estimatedDuration}.`;
     }
     if (previewTextEl) {
       previewTextEl.textContent = currentMessage;
@@ -293,11 +300,12 @@ const initialWhatsappUrl = buildWhatsAppUrl(
   }
 
   if (slider) {
-    slider.addEventListener("input", updateCotizador);
+    slider.addEventListener("input", () => updateCotizador(false));
+    slider.addEventListener("change", () => updateCotizador(true));
   }
 
   if (comunaSelect) {
-    comunaSelect.addEventListener("change", updateCotizador);
+    comunaSelect.addEventListener("change", () => updateCotizador(true));
   }
 
   inmuebleChips.forEach((chip) => {
@@ -331,13 +339,31 @@ const initialWhatsappUrl = buildWhatsAppUrl(
     });
   });
 
+  const copyWithFallback = async (text: string): Promise<void> => {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const copied = document.execCommand("copy");
+    document.body.removeChild(textarea);
+
+    if (!copied) {
+      throw new Error("Fallback copy failed");
+    }
+  };
+
   if (copyBtn && copyLabelEl) {
     copyBtn.addEventListener("click", async () => {
       try {
-        if (!navigator.clipboard?.writeText) {
-          throw new Error("Clipboard API unavailable");
-        }
-        await navigator.clipboard.writeText(currentMessage);
+        await copyWithFallback(currentMessage);
         copyLabelEl.textContent = "Resumen copiado ✓";
         if (copyStatusEl) copyStatusEl.textContent = "Resumen de cotización copiado al portapapeles.";
       } catch {
@@ -353,5 +379,5 @@ const initialWhatsappUrl = buildWhatsAppUrl(
     });
   }
 
-  updateCotizador();
+  updateCotizador(false);
 </script>

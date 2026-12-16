@@ -143,7 +143,7 @@ export function calculateEstimate(input: CotizadorInput): CotizadorEstimate {
   const maxCLP = roundToNearest5000(minCLP * 1.25);
 
   const estimatedHours = (clampedM2 / 50) * service.hoursPer50M2 * multiplier;
-  const m2Label = clampedM2 >= MAX_M2 ? "+300 m²" : `${clampedM2} m²`;
+  const m2Label = clampedM2 >= MAX_M2 ? `+${MAX_M2} m²` : `${clampedM2} m²`;
 
   return {
     minCLP,

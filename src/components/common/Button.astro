@@ -1,5 +1,9 @@
 ---
-export interface Props {
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props
+  extends Omit<HTMLAttributes<"a">, "type">,
+    Omit<HTMLAttributes<"button">, "type"> {
   href?: string;
   variant?: "primary" | "whatsapp" | "white" | "secondary";
   size?: "sm" | "md" | "lg";
