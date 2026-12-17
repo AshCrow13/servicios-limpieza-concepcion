@@ -42,29 +42,48 @@ export const trustPillars: TrustPillar[] = [
   }
 ];
 
-export const coverageHighlights = [
+export interface CoverageHighlight {
+  commune: string;
+  sectors: string;
+  mode: "directa" | "evaluacion";
+  statusLabel: string;
+}
+
+export const coverageHighlights: CoverageHighlight[] = [
   {
     commune: "Concepción",
-    sectors: "Centro, Collao, Nonguén, Lorenzo Arenas, Lomas de San Sebastián, Lomas de Bellavista, Vilumanque"
+    sectors: "Centro, Collao, Nonguén, Lorenzo Arenas, Lomas de San Sebastián, Lomas de Bellavista, Vilumanque",
+    mode: "directa",
+    statusLabel: "Cobertura directa"
   },
   {
     commune: "San Pedro de la Paz",
-    sectors: "Andalué, Huertos Familiares, San Pedro del Valle, Costa Mar, Lomas Coloradas"
+    sectors: "Andalué, Huertos Familiares, San Pedro del Valle, Costa Mar, Lomas Coloradas",
+    mode: "directa",
+    statusLabel: "Cobertura directa"
   },
   {
     commune: "Chiguayante",
-    sectors: "Lonco, Villuco, Schaub, Manquimávida, Chiguayante Centro"
+    sectors: "Lonco, Villuco, Schaub, Manquimávida, Chiguayante Centro",
+    mode: "directa",
+    statusLabel: "Cobertura directa"
   },
   {
     commune: "Talcahuano",
-    sectors: "Centro, Las Higueras, Brisas del Sol, Medio Camino, Denavi Sur"
+    sectors: "Centro, Las Higueras, Brisas del Sol, Medio Camino, Denavi Sur",
+    mode: "directa",
+    statusLabel: "Cobertura directa"
   },
   {
     commune: "Hualpén",
-    sectors: "Colón 9000, Parque Central, Lan, Peñuelas"
+    sectors: "Colón 9000, Parque Central, Lan, Peñuelas",
+    mode: "directa",
+    statusLabel: "Cobertura directa"
   },
   {
     commune: "Penco y Coronel",
-    sectors: "Sectores urbanos principales (consultar disponibilidad según volumen del trabajo)"
+    sectors: "Sectores urbanos principales (según volumen del trabajo)",
+    mode: "evaluacion",
+    statusLabel: "Previa evaluación"
   }
 ];

@@ -3,8 +3,8 @@ import type { ServiceCategory } from "../types";
 export const serviceCategories: ServiceCategory[] = [
   {
     id: "aseo",
-    title: "1. Aseo de Propiedades",
-    description: "Servicio técnico realizado con maquinaria y productos especializados para retirar suciedad acumulada, grasa pesada, sarro y polvo fino de obra.",
+    title: "Aseo de Propiedades",
+    description: "Limpieza con maquinaria y productos adecuados para retirar suciedad acumulada, grasa pesada, sarro y polvo de obra.",
     items: [
       {
         id: "aseo-residencial",
@@ -61,8 +61,8 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: "mantencion",
-    title: "2. Mantención y Reparación",
-    description: "Solucionamos filtraciones, desgaste de materiales y requerimientos técnicos en tu inmueble, evitando el desgaste patrimonial.",
+    title: "Mantención y Reparación",
+    description: "Solucionamos filtraciones, desgaste de materiales y arreglos técnicos en tu inmueble, cuidando el valor y estado de tu propiedad.",
     items: [
       {
         id: "pintura",

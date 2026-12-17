@@ -38,22 +38,20 @@ const initialWhatsappUrl = buildWhatsAppUrl(
 
 <div class="bg-zinc-900 text-white rounded-xl border border-zinc-800 p-6 sm:p-7 shadow-xl">
   <!-- Header -->
-  <div class="flex items-baseline justify-between border-b border-zinc-800 pb-4 mb-5">
-    <div>
-      <h2 class="text-sm font-bold uppercase tracking-wider text-white">
-        Simulador de Requerimiento
-      </h2>
-      <p class="text-xs text-zinc-400 mt-0.5">
-        Configura los datos del inmueble para obtener una estimación en vivo
-      </p>
-    </div>
+  <div class="border-b border-zinc-800 pb-4 mb-5">
+    <h2 class="text-base font-bold tracking-tight text-white">
+      Cotizador estimado
+    </h2>
+    <p class="text-xs text-zinc-400 mt-0.5">
+      Elige tu propiedad y el servicio para ver un rango referencial al instante.
+    </p>
   </div>
 
   <form id="cotizador-form" data-whatsapp={siteConfig.contact.whatsapp} class="space-y-4">
-    <!-- 1. Tipo de inmueble -->
+    <!-- Tipo de inmueble -->
     <div>
       <span id="label-inmueble" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-        01 / Inmueble
+        Inmueble
       </span>
       <div
         class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"
@@ -81,10 +79,10 @@ const initialWhatsappUrl = buildWhatsAppUrl(
       </div>
     </div>
 
-    <!-- 2. Servicio Principal -->
+    <!-- Servicio Principal -->
     <div>
       <span id="label-servicio" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
-        02 / Servicio
+        Servicio
       </span>
       <div
         class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"
@@ -102,13 +100,18 @@ const initialWhatsappUrl = buildWhatsAppUrl(
               aria-pressed={isActive ? "true" : "false"}
               class={`cotiz-serv-chip min-h-[44px] min-w-[44px] py-2 px-3 text-xs font-semibold text-left border transition-colors cursor-pointer rounded-md flex items-center justify-between ${
                 isActive
-                  ? "active bg-zinc-800 text-white border-orange-500"
-                  : "bg-zinc-800/60 text-zinc-300 border-zinc-700 hover:border-zinc-500"
+                  ? "active bg-zinc-100 text-zinc-950 border-zinc-100"
+                  : "bg-zinc-800 text-zinc-300 border-zinc-700 hover:border-zinc-500"
               }`}
             >
               <span>{item.label}</span>
               {item.badge && (
-                <span class="text-[10px] text-orange-400 uppercase font-bold tracking-wider">
+                <span
+                  data-service-badge
+                  class={`text-[10px] uppercase font-bold tracking-wider ${
+                    isActive ? "text-orange-700" : "text-orange-400"
+                  }`}
+                >
                   {item.badge}
                 </span>
               )}
@@ -118,11 +121,11 @@ const initialWhatsappUrl = buildWhatsAppUrl(
       </div>
     </div>
 
-    <!-- 3. Superficie estimada -->
-    <div class="bg-zinc-800/50 p-3.5 rounded-lg border border-zinc-800">
+    <!-- Superficie estimada -->
+    <div class="pt-1">
       <div class="flex items-center justify-between mb-2">
         <label for="cotizador-slider" class="text-xs font-semibold text-zinc-300 uppercase tracking-wider">
-          03 / Superficie estimada
+          Superficie estimada
         </label>
         <span class="text-xs font-bold text-white bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700" id="cotizador-m2-val">
           {initialEstimate.m2Label}
@@ -144,10 +147,10 @@ const initialWhatsappUrl = buildWhatsAppUrl(
       </div>
     </div>
 
-    <!-- 4. Comuna en Concepción -->
+    <!-- Comuna en Concepción -->
     <div>
       <label for="cotizador-comuna" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
-        04 / Comuna
+        Comuna
       </label>
       <select
         id="cotizador-comuna"
@@ -161,7 +164,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
     </div>
 
     <!-- Live Estimate Output -->
-    <div class="bg-zinc-950/90 border border-zinc-800 rounded-lg p-3.5 space-y-2">
+    <div class="border-t border-zinc-800 pt-4 space-y-1.5">
       <div class="flex items-baseline justify-between gap-2">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
           Estimación referencial
@@ -170,36 +173,46 @@ const initialWhatsappUrl = buildWhatsAppUrl(
           {initialEstimate.estimatedDuration}
         </span>
       </div>
-      <p id="cotizador-estimate-range" class="font-serif text-lg sm:text-xl font-bold text-white">
+      <p id="cotizador-estimate-range" class="font-serif text-2xl sm:text-[1.75rem] font-bold text-white tracking-tight">
         {formatCLP(initialEstimate.minCLP)} – {formatCLP(initialEstimate.maxCLP)} CLP
       </p>
       <p class="text-[11px] text-zinc-400">
-        Valores referenciales para demostración · Sujeto a evaluación técnica
+        Valores referenciales de demostración · Sujeto a evaluación técnica
       </p>
       <p id="cotizador-estimate-live" class="sr-only" aria-live="polite"></p>
     </div>
 
-    <!-- Live Generated Message Preview -->
-    <div class="bg-zinc-950/60 border border-zinc-800 rounded-lg p-3">
-      <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">
-        Vista previa del resumen generado
-      </span>
+    <!-- Collapsible WhatsApp Message Preview -->
+    <details class="border-t border-zinc-800 pt-3">
+      <summary class="text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">
+        Ver mensaje para WhatsApp
+      </summary>
       <p
         id="cotizador-preview-text"
-        class="text-[11px] text-zinc-300 leading-relaxed whitespace-pre-line font-sans"
+        class="mt-2.5 text-[11px] text-zinc-300 leading-relaxed whitespace-pre-line font-sans bg-zinc-950/60 border border-zinc-800 rounded-md p-3"
       >
         {initialMessage}
       </p>
-    </div>
+    </details>
 
-    <!-- Actions: Copy Summary + Demo WhatsApp Link -->
+    <!-- Actions: WhatsApp Primary (Green) + Copy Secondary (Neutral) -->
     <div class="space-y-2 pt-1">
+      <a
+        id="cotizador-wa-link"
+        href={initialWhatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full bg-[#15803d] hover:bg-[#166534] active:bg-[#166534] text-white py-3 px-4 rounded-md font-semibold text-xs sm:text-sm flex items-center justify-center transition-colors"
+      >
+        <span>Enviar estimación por WhatsApp (demo)</span>
+      </a>
+
       <button
         type="button"
         id="cotizador-copy-btn"
-        class="w-full bg-[#15803d] hover:bg-[#166534] active:bg-[#166534] text-white py-3 px-4 rounded-md font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+        class="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-100 py-2.5 px-4 rounded-md font-semibold text-xs flex items-center justify-center border border-zinc-700 transition-colors cursor-pointer"
       >
-        <span id="cotizador-copy-label">Copiar resumen de cotización</span>
+        <span id="cotizador-copy-label">Copiar resumen</span>
       </button>
 
       <p
@@ -207,17 +220,6 @@ const initialWhatsappUrl = buildWhatsAppUrl(
         class="sr-only"
         aria-live="polite"
       ></p>
-
-      <a
-        id="cotizador-wa-link"
-        href={initialWhatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 py-2.5 px-4 rounded-md font-semibold text-xs flex items-center justify-center gap-2 border border-zinc-700 transition-colors"
-      >
-        <span>Abrir en WhatsApp (demo)</span>
-        <span aria-hidden="true">→</span>
-      </a>
     </div>
   </form>
 </div>
@@ -308,16 +310,30 @@ const initialWhatsappUrl = buildWhatsAppUrl(
     comunaSelect.addEventListener("change", () => updateCotizador(true));
   }
 
+  const setActiveChipStyle = (chips: NodeListOf<HTMLButtonElement>, activeChip: HTMLButtonElement) => {
+    chips.forEach((c) => {
+      const isTarget = c === activeChip;
+      c.setAttribute("aria-pressed", isTarget ? "true" : "false");
+      c.classList.toggle("active", isTarget);
+      c.classList.toggle("bg-zinc-100", isTarget);
+      c.classList.toggle("text-zinc-950", isTarget);
+      c.classList.toggle("border-zinc-100", isTarget);
+      c.classList.toggle("bg-zinc-800", !isTarget);
+      c.classList.toggle("text-zinc-300", !isTarget);
+      c.classList.toggle("border-zinc-700", !isTarget);
+      c.classList.toggle("hover:border-zinc-500", !isTarget);
+
+      const badge = c.querySelector<HTMLElement>("[data-service-badge]");
+      if (badge) {
+        badge.classList.toggle("text-orange-700", isTarget);
+        badge.classList.toggle("text-orange-400", !isTarget);
+      }
+    });
+  };
+
   inmuebleChips.forEach((chip) => {
     chip.addEventListener("click", () => {
-      inmuebleChips.forEach((c) => {
-        c.setAttribute("aria-pressed", "false");
-        c.classList.remove("active", "bg-zinc-100", "text-zinc-950", "border-zinc-100");
-        c.classList.add("bg-zinc-800", "text-zinc-300", "border-zinc-700");
-      });
-      chip.setAttribute("aria-pressed", "true");
-      chip.classList.add("active", "bg-zinc-100", "text-zinc-950", "border-zinc-100");
-      chip.classList.remove("bg-zinc-800", "text-zinc-300", "border-zinc-700");
+      setActiveChipStyle(inmuebleChips, chip);
       selectedInmueble = (chip.getAttribute("data-value") as InmuebleType) || "Departamento";
       updateCotizador();
     });
@@ -325,14 +341,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
 
   servicioChips.forEach((chip) => {
     chip.addEventListener("click", () => {
-      servicioChips.forEach((c) => {
-        c.setAttribute("aria-pressed", "false");
-        c.classList.remove("active", "bg-zinc-800", "border-orange-500", "text-white");
-        c.classList.add("bg-zinc-800/60", "border-zinc-700", "text-zinc-300");
-      });
-      chip.setAttribute("aria-pressed", "true");
-      chip.classList.add("active", "bg-zinc-800", "border-orange-500", "text-white");
-      chip.classList.remove("bg-zinc-800/60", "border-zinc-700", "text-zinc-300");
+      setActiveChipStyle(servicioChips, chip);
       selectedServicioId = (chip.getAttribute("data-id") as ServicioId) || SERVICIOS[0].id;
       selectedServicioLabel = chip.getAttribute("data-value") || SERVICIOS[0].value;
       updateCotizador();
@@ -373,7 +382,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
 
       if (copyTimer) window.clearTimeout(copyTimer);
       copyTimer = window.setTimeout(() => {
-        copyLabelEl.textContent = "Copiar resumen de cotización";
+        copyLabelEl.textContent = "Copiar resumen";
         if (copyStatusEl) copyStatusEl.textContent = "";
       }, 2200);
     });

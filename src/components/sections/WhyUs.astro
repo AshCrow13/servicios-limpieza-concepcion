@@ -5,85 +5,22 @@ import SectionHeader from "../common/SectionHeader.astro";
 
 <section class="py-16 sm:py-24 bg-zinc-50 border-b border-zinc-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+
     <SectionHeader
       align="left"
-      kicker="Garantía de Servicio"
-      title="Criterio técnico y formalidad operativa"
-      subtitle="La diferencia entre contratar cuadrillas formales bajo un estándar técnico unificado y lidiar con la informalidad habitual del mercado."
+      kicker="Por qué elegirnos"
+      title="Trabajo ordenado, plazos claros y entrega conforme"
+      subtitle="Presupuestos cerrados antes de empezar, boleta o factura, y revisión conjunta al finalizar cada servicio."
     />
 
-    <!-- Comparison Table (Clean Architectural Rules) -->
-    <div class="border border-zinc-200 bg-white rounded-xl overflow-hidden mb-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
-        
-        <!-- Informal market problems -->
-        <div class="p-6 sm:p-8">
-          <span class="text-xs font-bold text-zinc-600 uppercase tracking-wider block mb-2">
-            Riesgos de la contratación informal
-          </span>
-          <h3 class="font-serif text-lg font-bold text-zinc-950 mb-4">
-            La práctica común en el mercado
-          </h3>
-          <ul class="space-y-3 text-xs sm:text-sm text-zinc-600 leading-relaxed">
-            <li class="flex items-start gap-2.5">
-              <span class="text-zinc-400 shrink-0 font-bold">—</span>
-              <span>Retrasos reiterados y fechas de entrega abiertas que postergan mudanzas.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-zinc-400 shrink-0 font-bold">—</span>
-              <span>Reparaciones improvisadas que derivan en nuevas filtraciones, fallas y doble gasto.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-zinc-400 shrink-0 font-bold">—</span>
-              <span>Costos imprevistos y cobros extras sobre la marcha sin presupuesto firmado.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-zinc-400 shrink-0 font-bold">—</span>
-              <span>Aseo superficial que no cumple los estándares de devolución de garantías.</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Our standard -->
-        <div class="p-6 sm:p-8 bg-zinc-900 text-white">
-          <span class="text-xs font-bold text-orange-400 uppercase tracking-wider block mb-2">
-            Protocolo de Trabajo Formal
-          </span>
-          <h3 class="font-serif text-lg font-bold text-white mb-4">
-            Nuestro estándar de entrega
-          </h3>
-          <ul class="space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            <li class="flex items-start gap-2.5">
-              <span class="text-orange-400 font-bold shrink-0">+</span>
-              <span><strong>Calendarización estricta:</strong> Fechas y horas de inicio y recepción coordinadas con anticipación.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-orange-400 font-bold shrink-0">+</span>
-              <span><strong>Personal calificado:</strong> Trabajos ejecutados con herramientas especializadas y revisión prolija de acabados.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-orange-400 font-bold shrink-0">+</span>
-              <span><strong>Presupuesto cerrado:</strong> Especificación detallada de mano de obra y materiales; boleta o factura.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-orange-400 font-bold shrink-0">+</span>
-              <span><strong>Entrega conforme:</strong> Inspección conjunta de acabados antes de dar por finalizado el trabajo.</span>
-            </li>
-          </ul>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 4 Core Operational Principles with rule dividers -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-zinc-200 pt-8">
+    <!-- 4 Core Operational Principles -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {trustPillars.map((pillar) => (
-        <div>
-          <h3 class="font-serif text-base font-bold text-zinc-950 mb-1.5">
+        <div class="bg-white border border-zinc-200 rounded-xl p-6">
+          <h3 class="font-serif text-base font-bold text-zinc-950 mb-2">
             {pillar.title}
           </h3>
-          <p class="text-xs text-zinc-600 leading-relaxed">
+          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
             {pillar.description}
           </p>
         </div>

@@ -20,12 +20,18 @@ import Button from "../common/Button.astro";
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
         {coverageHighlights.map((item) => (
           <div class="border-b border-zinc-200 pb-5">
-            <div class="flex items-baseline justify-between mb-1.5">
+            <div class="flex items-baseline justify-between gap-2 mb-1.5">
               <h3 class="font-serif text-lg font-bold text-zinc-950">
                 {item.commune}
               </h3>
-              <span class="text-[10px] uppercase font-bold text-orange-700 tracking-wider">
-                Activo
+              <span
+                class={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${
+                  item.mode === "directa"
+                    ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                    : "bg-amber-50 text-amber-800 border-amber-200"
+                }`}
+              >
+                {item.statusLabel}
               </span>
             </div>
             <p class="text-xs text-zinc-600 leading-relaxed">

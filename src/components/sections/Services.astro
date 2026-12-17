@@ -9,9 +9,9 @@ import SectionHeader from "../common/SectionHeader.astro";
     
     <SectionHeader
       align="left"
-      kicker="Catálogo Técnico"
-      title="Especificación de servicios para propiedades e inmuebles"
-      subtitle="Detalle del alcance operativo por especialidad. Coordinamos cuadrillas equipadas con maquinaria profesional y herramientas técnicas para cada intervención."
+      kicker="Servicios"
+      title="Qué hacemos en tu propiedad"
+      subtitle="Equipos propios con maquinaria y herramientas para resolver limpieza, pintura y arreglos sin intermediarios."
     />
 
     <!-- Architectural Split View: Category Index & Technical Dense List -->
@@ -36,23 +36,18 @@ import SectionHeader from "../common/SectionHeader.astro";
             <!-- Dense Technical Items List (Rule dividers, no bubbly cards) -->
             <div class="lg:col-span-8">
               <div class="divide-y divide-zinc-200 border-t border-b border-zinc-200">
-                {category.items.map((item, index) => {
+                {category.items.map((item) => {
                   const wspMsg = `Hola! Me gustaría consultar disponibilidad y cotizar el servicio de *${item.name}* en Concepción.`;
                   const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(wspMsg)}`;
 
                   return (
                     <div class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
                       
-                      <!-- Item Index & Title -->
+                      <!-- Item Title -->
                       <div class="sm:col-span-5">
-                        <div class="flex items-baseline gap-2.5">
-                          <span class="font-serif text-sm font-semibold text-zinc-500">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <h4 class="text-sm sm:text-base font-bold text-zinc-950">
-                            {item.name}
-                          </h4>
-                        </div>
+                        <h4 class="text-sm sm:text-base font-bold text-zinc-950">
+                          {item.name}
+                        </h4>
                       </div>
 
                       <!-- Scope & Details -->
@@ -75,11 +70,10 @@ import SectionHeader from "../common/SectionHeader.astro";
                           href={whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1 text-xs font-bold text-zinc-900 hover:text-orange-700 transition-colors"
+                          class="inline-flex items-center text-xs font-semibold text-orange-700 underline-offset-4 hover:underline"
                           aria-label={`Cotizar ${item.name}`}
                         >
-                          <span>Cotizar</span>
-                          <span aria-hidden="true">→</span>
+                          Cotizar
                         </a>
                       </div>
 
