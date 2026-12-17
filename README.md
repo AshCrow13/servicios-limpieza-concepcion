@@ -20,7 +20,7 @@ Landing page estática y simulador interactivo de cotización para servicios de 
 
 ```text
 ├── .github/workflows/      # CI automático (check, test, build)
-├── public/                 # Favicons, og-image.png y robots.txt
+├── public/                 # Favicons, og-image.png y _headers
 ├── src/
 │   ├── assets/gallery/     # Imágenes locales optimizadas con astro:assets
 │   ├── components/
@@ -28,12 +28,13 @@ Landing page estática y simulador interactivo de cotización para servicios de 
 │   │   └── sections/       # Header, Hero, Services, Process, WhyUs, Coverage, SocialFeed, FinalCTA, Footer
 │   ├── config/             # Datos desacoplados (site.ts, services.ts, content.ts)
 │   ├── layouts/            # Layout base, SEO, JSON-LD y barra móvil de contacto
-│   ├── pages/              # index.astro, 404.astro y sitemap.xml.ts
+│   ├── pages/              # index.astro, 404.astro, robots.txt.ts y sitemap.xml.ts
 │   ├── styles/             # Estilos globales y Tailwind v4 @theme (global.css)
 │   ├── types/              # Definiciones TypeScript (index.ts)
 │   └── utils/              # Lógica pura del cotizador (cotizador.ts)
-├── tests/                  # Pruebas unitarias (cotizador.test.mjs)
+├── tests/                  # Pruebas unitarias y smoke (cotizador.test.mjs, build-smoke.test.mjs)
 ├── astro.config.mjs
+├── wrangler.jsonc
 └── package.json
 ```
 

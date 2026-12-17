@@ -20,7 +20,7 @@ Static landing page and interactive quote estimator for deep cleaning, post-cons
 
 ```text
 ├── .github/workflows/      # Automated CI (check, test, build)
-├── public/                 # Favicons, og-image.png, _headers, and robots.txt
+├── public/                 # Favicons, og-image.png, and _headers
 ├── src/
 │   ├── assets/gallery/     # Local images optimized with astro:assets
 │   ├── components/
@@ -28,7 +28,7 @@ Static landing page and interactive quote estimator for deep cleaning, post-cons
 │   │   └── sections/       # Header, Hero, Services, Process, WhyUs, Coverage, SocialFeed, FinalCTA, Footer
 │   ├── config/             # Decoupled data (site.ts, services.ts, content.ts)
 │   ├── layouts/            # Base layout, SEO, JSON-LD, and mobile contact bar
-│   ├── pages/              # index.astro, 404.astro, and sitemap.xml.ts
+│   ├── pages/              # index.astro, 404.astro, robots.txt.ts, and sitemap.xml.ts
 │   ├── styles/             # Global styles and Tailwind v4 @theme (global.css)
 │   ├── types/              # TypeScript definitions (index.ts)
 │   └── utils/              # Pure quote estimator logic (cotizador.ts)

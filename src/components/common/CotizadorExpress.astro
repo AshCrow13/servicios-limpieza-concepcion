@@ -361,7 +361,7 @@ const initialWhatsappUrl = buildWhatsAppUrl(
     textarea.style.opacity = "0";
     document.body.appendChild(textarea);
     textarea.select();
-    const copied = document.execCommand("copy");
+    const copied = (document as unknown as { execCommand?: (cmd: string) => boolean }).execCommand?.("copy") ?? false;
     document.body.removeChild(textarea);
 
     if (!copied) {
